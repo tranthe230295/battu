@@ -337,7 +337,7 @@
           <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-xs hover:border-amber-300 transition">
             <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center font-serif font-bold text-lg mb-3">Ⅲ</div>
             <h4 class="font-bold text-stone-900 text-sm mb-1.5">Dụng Thần Đa Tầng</h4>
-            <p class="text-xs text-stone-600 leading-relaxed">Phối hợp 3 lớp Phù Ức – Điều Hầu – Thông Quan, kiểm tra Tòng Cách nghiêm ngặt để phân định rõ 5 bậc: Dụng, Hỷ, Nhàn, Kỵ, Cừu Thần.</p>
+            <p class="text-xs text-stone-600 leading-relaxed">Phối hợp 3 lớp Phù Ức – Điều Hầu – Thông Quan, kiểm tra Tòng Cách nghiêm ngặt để phân định rõ Dụng Thần, Hỷ Thần, Nhàn Thần và Kỵ Thần.</p>
           </div>
           <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-xs hover:border-amber-300 transition">
             <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-900 flex items-center justify-center font-serif font-bold text-lg mb-3">Ⅳ</div>
@@ -515,7 +515,7 @@
                   <!-- HEADER MỆNH BÀN -->
                   <div class="grid grid-cols-12 items-center px-5 py-3.5 border-b border-slate-300 bg-gradient-to-r from-[#FAF7F2]/80 via-white to-[#FAF7F2]/60">
                     <!-- Trái: Hoa Sen 5 cánh chuẩn bản cũ + Tiêu đề -->
-                    <div class="col-span-5 flex items-center gap-3.5">
+                    <div class="col-span-7 flex items-center gap-3.5">
                       <div class="w-14 h-14 rounded-full bg-gradient-to-br from-[#8B1E24] to-[#581116] flex items-center justify-center shrink-0 shadow-sm border-2 border-amber-400/50">
                         <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none">
                           <path d="M32 10C26 20 24 30 32 42C40 30 38 20 32 10Z" fill="#FFF1F2"/>
@@ -536,7 +536,7 @@
                     </div>
 
                     <!-- Phải: 4 dòng thông tin căn thẳng dấu : -->
-                    <div class="col-span-7 pl-5 border-l border-stone-300/80 text-[13px] leading-snug">
+                    <div class="col-span-5 text-[13px] leading-snug">
                       <table class="w-full text-left">
                         <tbody>
                           <tr>
@@ -642,28 +642,24 @@
               <p id="dmConclusionText" class="text-xs text-stone-600 mt-2 leading-relaxed"></p>
             </div>
 
-            <!-- 5 Cấp bậc: Dụng - Hỷ - Nhàn - Kỵ - Cừu Thần -->
+            <!-- 4 Nhóm: Dụng - Hỷ - Nhàn - Kỵ Thần (gộp Kỵ & Cừu) -->
             <div class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-4 space-y-3">
-              <div class="grid grid-cols-5 gap-1.5 text-center">
-                <div class="bg-white rounded-xl p-2 border border-emerald-300">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                <div class="bg-white rounded-xl p-2.5 border border-emerald-300">
                   <span class="text-[10px] font-bold uppercase text-emerald-700 block">Dụng Thần</span>
                   <strong id="yongShenText" class="text-xs sm:text-sm font-extrabold mt-0.5 block"></strong>
                 </div>
-                <div class="bg-white rounded-xl p-2 border border-sky-300">
+                <div class="bg-white rounded-xl p-2.5 border border-sky-300">
                   <span class="text-[10px] font-bold uppercase text-sky-700 block">Hỷ Thần</span>
                   <strong id="xiShenText" class="text-xs sm:text-sm font-extrabold mt-0.5 block"></strong>
                 </div>
-                <div class="bg-white rounded-xl p-2 border border-stone-200">
+                <div class="bg-white rounded-xl p-2.5 border border-stone-200">
                   <span class="text-[10px] font-bold uppercase text-stone-500 block">Nhàn Thần</span>
                   <strong id="xianShenText" class="text-xs sm:text-sm font-bold mt-0.5 block"></strong>
                 </div>
-                <div class="bg-white rounded-xl p-2 border border-rose-300">
+                <div class="bg-white rounded-xl p-2.5 border border-rose-300">
                   <span class="text-[10px] font-bold uppercase text-rose-700 block">Kỵ Thần</span>
                   <strong id="jiShenText" class="text-xs sm:text-sm font-extrabold mt-0.5 block"></strong>
-                </div>
-                <div class="bg-white rounded-xl p-2 border border-red-300">
-                  <span class="text-[10px] font-bold uppercase text-red-800 block">Cừu Thần</span>
-                  <strong id="chouShenText" class="text-xs sm:text-sm font-extrabold mt-0.5 block"></strong>
                 </div>
               </div>
               <div id="yongShenReason" class="text-xs text-stone-700 leading-relaxed space-y-1"></div>
@@ -740,7 +736,7 @@
   <!-- FOOTER -->
   <footer class="mt-auto border-t border-stone-200 bg-white/80 py-5 text-center text-xs text-stone-500 no-print">
     <div class="max-w-6xl mx-auto px-4">
-      <strong>Tứ Trụ Tử Bình Chính Tông</strong> — Chạy 100% phía trình duyệt, không lưu trữ dữ liệu cá nhân, sẵn sàng triển khai trên Vercel.
+      <strong>Tứ Trụ Tử Bình Chính Tông</strong> — Nội dung luận đoán chỉ mang tính chất tham khảo và chiêm nghiệm.
     </div>
   </footer>
 
@@ -1266,12 +1262,34 @@
           layer1 = `Phù Ức: Thực Thương (${outElem}) tiết khí mạnh → Lấy ${yongShen} (Ấn) chế Thực Thương sinh Thân làm Dụng Thần, ${xiShen} làm Hỷ Thần.`;
         }
       } else if (supportPct >= 55) {
+        const offSc = extScores[offElem];
+        const outSc = extScores[outElem];
+        const weaSc = extScores[weaElem];
+        const offVisible = [0, 1, 3].some(i => STEMS[pillars[i].stem].elem === offElem);
+        const offHasMainRoot = pillars.some(p => BRANCHES[p.branch].hidden.some(h => h.main && STEMS[h.s].elem === offElem));
+        const kwPair = getKongWangPair(dmStemIdx, pillars[2].branch);
+        const offInKongWang = kwPair.every(b => BRANCHES[b].elem === offElem);
+        const isEarlySpringWood = (dmElem === 'Mộc' && monthBranch === 2);
+        const isWinterWoodOrWater = ([11, 0, 1].includes(monthBranch) && (dmElem === 'Mộc' || dmElem === 'Thủy'));
+
         if (extScores[resElem] > extScores[dmElem] * 1.15) {
           yongShen = weaElem; xiShen = outElem; jiShen = resElem;
           layer1 = `Phù Ức: Thân Vượng do Ấn (${resElem}) thái quá → Lấy ${yongShen} (Tài) phá Ấn làm Dụng Thần, ${xiShen} (Thực Thương) sinh Tài làm Hỷ Thần.`;
+        } else if (isEarlySpringWood) {
+          yongShen = outElem; xiShen = weaElem; jiShen = dmElem;
+          layer1 = `Phù Ức & Điều Hầu: Nhật Chủ Mộc Thân Vượng (${supportPct}%) sinh tháng Dần đầu Xuân còn dư hàn, Tỷ Kiếp mạnh đoạt Tài → Ưu tiên lấy ${yongShen} (Thực Thương) sưởi ấm, tiết tú & thông quan sinh Tài làm Dụng Thần; ${xiShen} (Tài) làm Hỷ Thần.`;
+        } else if (!offVisible && !offHasMainRoot && (offSc < 12 || offInKongWang || weaSc >= 15 || outSc >= 10)) {
+          yongShen = outElem; xiShen = weaElem; jiShen = dmElem;
+          layer1 = `Phù Ức & Thông Quan: Thân Vượng (${supportPct}%) do Tỷ Kiếp cường, trong khi Quan Sát (${offElem}) quá suy nhược${offInKongWang ? ' lại rơi Không Vong' : ''} không đủ lực chế thân → Lấy ${yongShen} (Thực Thương) tiết tú & thông quan sinh Tài làm Dụng Thần, ${xiShen} (Tài) làm Hỷ Thần.`;
+        } else if (isWinterWoodOrWater && dmElem === 'Mộc') {
+          yongShen = outElem; xiShen = weaElem; jiShen = resElem;
+          layer1 = `Phù Ức & Điều Hầu: Nhật Chủ Mộc Thân Vượng sinh mùa Đông hàn lạnh → Lấy ${yongShen} (Hỏa) sưởi ấm & tiết khí làm Dụng Thần, ${xiShen} (Thổ) làm Hỷ Thần.`;
+        } else if (outSc > offSc * 1.4 && weaSc >= 12) {
+          yongShen = outElem; xiShen = weaElem; jiShen = dmElem;
+          layer1 = `Phù Ức: Thân Vượng (${supportPct}%) có thế Thực Thương (${outElem}) sinh Tài (${weaElem}) lưu thông → Lấy ${yongShen} (Thực Thương) tiết tú làm Dụng Thần, ${xiShen} (Tài) làm Hỷ Thần.`;
         } else {
           yongShen = offElem; xiShen = weaElem; jiShen = dmElem;
-          layer1 = `Phù Ức: Thân Vượng (${supportPct}%) → Lấy ${yongShen} (Quan Sát) chế ước Tỷ Kiếp làm Dụng Thần, ${xiShen} (Tài) dưỡng Quan làm Hỷ Thần.`;
+          layer1 = `Phù Ức: Thân Vượng (${supportPct}%) và Quan Sát (${offElem}) hữu lực → Lấy ${yongShen} (Quan Sát) chế ước Tỷ Kiếp làm Dụng Thần, ${xiShen} (Tài) dưỡng Quan làm Hỷ Thần.`;
         }
       } else {
         if (isWinter) {
@@ -1301,6 +1319,7 @@
       xianShen = ELEMENTS.find(e => ![yongShen, xiShen, jiShen, chouShen].includes(e));
 
       if (isWinter) layer2 = `Điều Hầu: Sinh tháng ${BRANCHES[monthBranch].name} (mùa Đông hàn lạnh), mệnh cục rất cần thêm khí Hỏa ấm áp để vạn vật sinh sôi.`;
+      else if (monthBranch === 2) layer2 = `Điều Hầu: Sinh tháng Dần (đầu Xuân dư hàn mùa Đông vẫn còn), rất cần khí Hỏa sưởi ấm để giải hàn và kích phát sinh cơ.`;
       else if (isSummer) layer2 = `Điều Hầu: Sinh tháng ${BRANCHES[monthBranch].name} (mùa Hạ nóng bức), mệnh cục cần Thủy nhuận trạch để giải nhiệt, dưỡng khí.`;
       else if (isDryEarth) layer2 = `Điều Hầu: Sinh tháng ${BRANCHES[monthBranch].name} (Thổ khô táo), rất cần Thủy để tưới mát, nhuận Thổ dưỡng căn.`;
       else layer2 = `Điều Hầu: Sinh tháng ${BRANCHES[monthBranch].name} khí hậu tương đối ôn hòa, lấy cân bằng Phù Ức làm chủ đạo.`;
@@ -1349,8 +1368,7 @@
     function getRoleLabel(el, analysis) {
       if (el === analysis.yongShen) return { text: 'Dụng Thần', cls: 'text-emerald-700 bg-emerald-50 border-emerald-200' };
       if (el === analysis.xiShen)   return { text: 'Hỷ Thần',   cls: 'text-sky-700 bg-sky-50 border-sky-200' };
-      if (el === analysis.jiShen)   return { text: 'Kỵ Thần',   cls: 'text-rose-700 bg-rose-50 border-rose-200' };
-      if (el === analysis.chouShen) return { text: 'Cừu Thần',  cls: 'text-red-800 bg-red-50 border-red-200' };
+      if (el === analysis.jiShen || el === analysis.chouShen) return { text: 'Kỵ Thần', cls: 'text-rose-700 bg-rose-50 border-rose-200' };
       return { text: 'Nhàn Thần', cls: 'text-stone-600 bg-stone-100 border-stone-200' };
     }
 
@@ -1690,7 +1708,7 @@
         <tr>
           <td class="mb-label-col" rowspan="2">ĐẠI VẬN</td>
           ${daYun.map((dy, idx) => `
-            <td onclick="selectDaYun(${idx})" class="mb-clickable py-1.5 px-1 text-[13px] font-bold leading-tight ${idx === selectedDaYunIdx ? 'mb-cell-active' : ''}">
+            <td onclick="selectDaYun(${idx})" class="mb-clickable py-1.5 px-1 text-[16px] font-bold leading-tight ${idx === selectedDaYunIdx ? 'mb-cell-active' : ''}">
               <div class="${ELEM_META[STEMS[dy.stem].elem].cls}">${STEMS[dy.stem].name}</div>
               <div class="${ELEM_META[BRANCHES[dy.branch].elem].cls}">${BRANCHES[dy.branch].name}</div>
             </td>`).join('')}
@@ -1715,7 +1733,7 @@
           <tr>
             <td class="mb-label-col" rowspan="2">LƯU NIÊN</td>
             ${years.map(it => `
-              <td onclick="selectLiuNien(${it.yr})" class="mb-clickable py-1.5 px-1 text-[13px] font-bold leading-tight ${it.yr === selectedLiuNienYear ? 'mb-cell-active' : ''}">
+              <td onclick="selectLiuNien(${it.yr})" class="mb-clickable py-1.5 px-1 text-[16px] font-bold leading-tight ${it.yr === selectedLiuNienYear ? 'mb-cell-active' : ''}">
                 <div class="${ELEM_META[STEMS[it.s].elem].cls}">${STEMS[it.s].name}</div>
                 <div class="${ELEM_META[BRANCHES[it.b].elem].cls}">${BRANCHES[it.b].name}</div>
               </td>`).join('')}
@@ -1826,8 +1844,9 @@
       document.getElementById('yongShenText').innerHTML = `<span class="${ELEM_META[analysis.yongShen].cls}">${analysis.yongShen}</span>`;
       document.getElementById('xiShenText').innerHTML = `<span class="${ELEM_META[analysis.xiShen].cls}">${analysis.xiShen}</span>`;
       document.getElementById('xianShenText').innerHTML = `<span class="${ELEM_META[analysis.xianShen].cls}">${analysis.xianShen}</span>`;
-      document.getElementById('jiShenText').innerHTML = `<span class="${ELEM_META[analysis.jiShen].cls}">${analysis.jiShen}</span>`;
-      document.getElementById('chouShenText').innerHTML = `<span class="${ELEM_META[analysis.chouShen].cls}">${analysis.chouShen}</span>`;
+      document.getElementById('jiShenText').innerHTML = analysis.jiShenList
+        .map(el => `<span class="${ELEM_META[el].cls}">${el}</span>`)
+        .join('<span class="text-stone-400">, </span>');
 
       document.getElementById('yongShenReason').innerHTML = `
         <p>• ${analysis.layer1}</p>
@@ -2278,6 +2297,207 @@
       `;
     }
 
+    function buildPersonalityAnalysis(data) {
+      const { pillars, analysis, shenSha } = data;
+      const dmIdx = pillars[2].stem;
+      const dmName = STEMS[dmIdx].name;
+      const dmElem = analysis.dmElem;
+      const isStrong = analysis.supportPct >= 55;
+      const isWeak = analysis.supportPct < 45;
+      const stateKey = isStrong ? 'strong' : (isWeak ? 'weak' : 'mid');
+
+      // 1. Cốt cách theo 10 Thiên Can × Vượng/Suy
+      const dmCoreMap = [
+        { // Giáp
+          strong: 'Cái tôi mạnh mẽ, chính trực, có chính kiến rõ ràng và tinh thần tự chủ cao; không thích bị áp đặt, khi đã quyết thì làm tới cùng nhưng đôi khi hơi cứng nhắc, khó nhượng bộ.',
+          mid:    'Quân tử, quang minh, giàu trách nhiệm và biết tiến thoái hợp lý; sống có nguyên tắc nhưng vẫn giữ được sự bao dung với người xung quanh.',
+          weak:   'Nhân hậu, thiện lương, hay suy nghĩ cho người khác; bên ngoài điềm đạm nhưng bên trong dễ chịu áp lực khi phải gánh vác quá nhiều việc cùng lúc.'
+        },
+        { // Ất
+          strong: 'Bề ngoài mềm mại, khéo léo nhưng nội lực rất bền bỉ và kiên định; giỏi xoay xở, thích nghi tốt, tuy nhiên khi bị dồn ép cũng rất bướng bỉnh và khó lay chuyển.',
+          mid:    'Tinh tế, hòa nhã, biết lắng nghe và ứng xử khéo léo; dễ tạo thiện cảm trong giao tiếp và giữ được sự cân bằng giữa tình cảm với lý trí.',
+          weak:   'Nhạy cảm, giàu lòng trắc ẩn, sống thiên về cảm xúc và hay cả nể; dễ do dự trước quyết định lớn và cần một môi trường ổn định để phát huy thế mạnh.'
+        },
+        { // Bính
+          strong: 'Nhiệt huyết, bộc trực, hào phóng và giàu năng lượng dẫn dắt; làm việc nhanh gọn nhưng đôi khi nóng nảy, thẳng lời hoặc thiếu kiên nhẫn với tiểu tiết.',
+          mid:    'Ấm áp, cởi mở, lạc quan và biết truyền cảm hứng; giao tiếp tự nhiên, trọng lễ nghĩa và giữ được sự điềm tĩnh cần thiết.',
+          weak:   'Tốt bụng, nhiệt tình nhưng sức bền dễ giảm khi áp lực kéo dài; hay tự ôm lo âu vào lòng, dễ chùng xuống nếu thiếu sự ghi nhận.'
+        },
+        { // Đinh
+          strong: 'Sâu sắc, sắc bén, có trực giác tốt và ý chí theo đuổi mục tiêu rất dai dẳng; bên ngoài ôn hòa nhưng bên trong quyết liệt, đôi khi hơi đa nghi và khó tính.',
+          mid:    'Chu đáo, tinh tế, biết quan sát tâm lý người khác; làm việc cẩn trọng, có chiều sâu và trọng chữ tín.',
+          weak:   'Giàu nội tâm, nhạy cảm, sống tình cảm và hay suy tư; dễ bị ảnh hưởng bởi thái độ của người xung quanh, cần rèn thêm sự dứt khoát.'
+        },
+        { // Mậu
+          strong: 'Vững vàng, trầm ổn, trọng chữ tín và có sức chịu đựng đáng nể; sống thực tế, nguyên tắc nhưng đôi lúc bảo thủ, chậm thích nghi với thay đổi đột ngột.',
+          mid:    'Điềm đạm, đáng tin cậy, xử lý vấn đề chắc chắn và công tâm; luôn là chỗ dựa vững chãi cho gia đình và tập thể.',
+          weak:   'Hiền lành, thật thà, hay nhẫn nhịn và ngại va chạm; dễ bị động trước biến cố lớn và đôi khi thiếu tự tin khi đứng mũi chịu sào.'
+        },
+        { // Kỷ
+          strong: 'Cẩn trọng, thực tế, tỉ mỉ và có khả năng bao quát tốt; sống trách nhiệm nhưng đôi lúc hơi cầu toàn, hay lo xa và để tâm vào chi tiết nhỏ.',
+          mid:    'Bao dung, khiêm tốn, biết đối nhân xử thế và làm việc có kế hoạch; dễ hòa nhập nhưng vẫn giữ được bản sắc riêng.',
+          weak:   'Nhẹ nhàng, tận tâm, hay hy sinh vì người khác; dễ suy nghĩ luẩn quẩn khi gặp chuyện bất như ý, cần học cách đặt ranh giới rõ ràng.'
+        },
+        { // Canh
+          strong: 'Quyết đoán, thẳng thắn, trọng nghĩa khí và có tư duy sắc bén; dám nghĩ dám làm nhưng đôi khi hơi cứng rắn, nóng tính, dễ làm mất lòng vì quá thẳng.',
+          mid:    'Công minh, bản lĩnh, hành động dứt khoát và có năng lực tổ chức tốt; biết dung hòa giữa kỷ luật với sự thấu hiểu.',
+          weak:   'Có nguyên tắc và lòng tự trọng cao nhưng dễ mệt mỏi trước áp lực cạnh tranh gay gắt; đôi khi bề ngoài tỏ ra cứng cỏi nhưng bên trong lại khá nhạy cảm.'
+        },
+        { // Tân
+          strong: 'Sắc sảo, cầu toàn, có gu thẩm mỹ và lòng tự tôn rất cao; trọng hình ảnh cá nhân, tư duy tinh vi nhưng dễ khắt khe với bản thân và người khác.',
+          mid:    'Thanh lịch, tinh tế, mềm mỏng bên ngoài nhưng sáng suốt bên trong; biết giữ chừng mực và xử lý tình huống rất khéo.',
+          weak:   'Nhạy cảm, tinh ý, hay để tâm đến lời nhận xét của người xung quanh; dễ tự áp lực hoặc buồn lâu khi gặp chuyện không trọn vẹn.'
+        },
+        { // Nhâm
+          strong: 'Thông minh, phóng khoáng, tầm nhìn rộng và thích tự do; tư duy linh hoạt, dám thử cái mới nhưng dễ thiếu kiên định nếu không có mục tiêu rõ ràng.',
+          mid:    'Sáng suốt, uyển chuyển, giao tiếp rộng mở và biết nắm bắt thời cuộc; vừa có chiều sâu trí tuệ vừa có sự điềm đạm.',
+          weak:   'Nhanh nhạy, giàu ý tưởng nhưng dễ phân tâm hoặc lo lắng khi đối diện áp lực thực tế; cần kỷ luật và kế hoạch cụ thể để đi đường dài.'
+        },
+        { // Quý
+          strong: 'Khôn ngoan, mưu lược, giàu trực giác và khả năng quan sát tinh tường; ứng biến linh hoạt nhưng đôi khi hay giữ kín suy nghĩ, khó đoán.',
+          mid:    'Ôn hòa, sâu sắc, thấu cảm tốt và cư xử chừng mực; biết lấy nhu thắng cương để giải quyết việc khó.',
+          weak:   'Giàu cảm xúc, tinh tế, hay suy tư nhiều về những chuyện đã qua; dễ thiếu quyết đoán khi đứng trước nhiều lựa chọn.'
+        }
+      ];
+
+      // 2. Nhóm Thập Thần chủ đạo (xét theo tỷ trọng lực lượng + vai trò Dụng/Hỷ hay Kỵ)
+      const resElem = getGeneratorOf(dmElem);
+      const outElem = getGeneratedBy(dmElem);
+      const weaElem = getControlledBy(dmElem);
+      const offElem = getControllerOf(dmElem);
+
+      const groupScores = [
+        { key: 'peer',   name: 'Tỷ Kiếp',     el: dmElem,  sc: analysis.extScores[dmElem] },
+        { key: 'res',    name: 'Ấn Tinh',     el: resElem, sc: analysis.extScores[resElem] },
+        { key: 'out',    name: 'Thực Thương', el: outElem, sc: analysis.extScores[outElem] },
+        { key: 'wea',    name: 'Tài Tinh',    el: weaElem, sc: analysis.extScores[weaElem] },
+        { key: 'off',    name: 'Quan Sát',    el: offElem, sc: analysis.extScores[offElem] }
+      ].sort((a, b) => b.sc - a.sc);
+
+      const topGroup = groupScores[0];
+      const topIsGood = (topGroup.el === analysis.yongShen || topGroup.el === analysis.xiShen);
+      const topIsBad = analysis.jiShenList.includes(topGroup.el);
+
+      const groupTraitMap = {
+        peer: {
+          good: 'Sống trọng nghĩa khí, tự lực cánh sinh, kiên cường trước khó khăn và hết lòng với bạn bè, anh em.',
+          bad:  'Cá tính độc lập mạnh, tự trọng cao, đôi khi hơi cố chấp, khó nghe lời khuyên trái chiều và dễ vì cả nể bạn bè mà chịu thiệt.',
+          mid:  'Có tinh thần tự lập, trọng sự công bằng và thích tự mình kiểm soát công việc.'
+        },
+        res: {
+          good: 'Điềm đạm, ham học hỏi, tư duy sâu sắc, giàu lòng nhân ái và biết suy xét thấu đáo trước khi hành động.',
+          bad:  'Hay suy nghĩ nhiều (dễ tự làm phức tạp vấn đề), thiên về an toàn, đôi khi chậm ra quyết định hoặc hơi bảo thủ với thói quen cũ.',
+          mid:  'Chín chắn, coi trọng tri thức, uy tín và sự ổn định lâu dài.'
+        },
+        out: {
+          good: 'Thông minh, sáng tạo, diễn đạt có duyên, thích tự do thể hiện năng lực và luôn có nhiều ý tưởng mới mẻ.',
+          bad:  'Thẳng tính, phản ứng nhanh với điều mình thấy bất hợp lý, dễ nóng vội hoặc va chạm cấp trên vì lời nói quá trực diện.',
+          mid:  'Linh hoạt, có khiếu thẩm mỹ hoặc chuyên môn riêng, không thích sự rập khuôn máy móc.'
+        },
+        wea: {
+          good: 'Thực tế, nhạy bén với giá trị và cơ hội, biết quản lý nguồn lực, nói đi đôi với làm và trọng kết quả cụ thể.',
+          bad:  'Dễ bị áp lực cơm áo hoặc mục tiêu vật chất làm phân tâm, đôi khi hay tính toán thiệt hơn hoặc ôm đồm quá nhiều việc.',
+          mid:  'Chủ động, rõ ràng trong lợi ích, ưa sự minh bạch và hiệu quả thực tế.'
+        },
+        off: {
+          good: 'Kỷ luật, trách nhiệm, bản lĩnh, trọng danh dự và có khả năng chịu áp lực cao để đảm đương vai trò dẫn dắt.',
+          bad:  'Nội tâm dễ căng thẳng, cầu toàn, hay tự tạo áp lực cho bản thân và khá nhạy cảm với sự đánh giá từ xung quanh.',
+          mid:  'Sống có khuôn phép, nguyên tắc rõ ràng và coi trọng chữ tín trong công việc.'
+        }
+      };
+      const topTone = topIsGood ? 'good' : (topIsBad ? 'bad' : 'mid');
+      const dominantBehavior = groupTraitMap[topGroup.key][topTone];
+
+      // 3. Thế giới nội tâm (Bản khí Nhật Chi — cung bản thân)
+      const dbMainStem = BRANCHES[pillars[2].branch].hidden.find(h => h.main).s;
+      const dbMainGod = getTenGod(dmIdx, dbMainStem, false);
+      const innerWorldMap = {
+        'Tỷ Kiên':     'Bên trong đề cao sự bình đẳng và tự chủ, không thích dựa dẫm hay để ai kiểm soát cuộc sống của mình.',
+        'Kiếp Tài':    'Nội tâm nhiệt huyết, giàu tính cạnh tranh, hào phóng với người thân thiết nhưng cũng dễ bốc đồng khi bị chạm tự ái.',
+        'Thực Thần':   'Nội tâm ôn hòa, yêu cái đẹp, thích cuộc sống an yên, hưởng thụ tinh tế và ngại tranh đấu gay gắt.',
+        'Thương Quan': 'Bên trong sắc sảo, kiêu hãnh ngầm, hay đòi hỏi tiêu chuẩn cao và khó hài lòng với những thứ tầm thường.',
+        'Chính Tài':   'Nội tâm thực tế, cẩn trọng, coi trọng sự ổn định gia đình và luôn có ý thức tích lũy cho tương lai.',
+        'Thiên Tài':   'Bên trong phóng khoáng, ưa khám phá, thích xoay xở cơ hội mới và không muốn bị trói buộc quá chặt.',
+        'Chính Quan':  'Nội tâm quy củ, tự giác, luôn giữ chuẩn mực đạo đức và mong muốn được công nhận bằng năng lực thật.',
+        'Thất Sát':    'Bên trong có sự cảnh giác cao, quyết liệt, chịu áp lực giỏi nhưng hay tự gồng mình và ít khi bộc lộ yếu đuối.',
+        'Chính Ấn':    'Nội tâm hiền hòa, trọng tình nghĩa gia đình, cần cảm giác an toàn và thích được lắng nghe, thấu hiểu.',
+        'Thiên Ấn':    'Nội tâm kín đáo, trực giác nhạy, có góc nhìn rất riêng; thích sự tĩnh lặng và không dễ mở lòng với người lạ.'
+      };
+
+      // 4. Thần Sát tính cách nổi bật
+      const flatSha = [...new Set(shenSha.flat())];
+      const shaNotes = [];
+      if (flatSha.includes('Hoa Cái')) shaNotes.push('<strong>Hoa Cái</strong> (tư duy độc lập, có chiều sâu nội tâm, thích không gian riêng và có duyên với nghệ thuật/học thuật/tâm linh)');
+      if (flatSha.includes('Cô Thần') || flatSha.includes('Quả Tú')) shaNotes.push('<strong>Cô Thần / Quả Tú</strong> (hay giữ tâm sự trong lòng, tự chịu đựng, kén người để thật sự chia sẻ)');
+      if (flatSha.includes('Kình Dương')) shaNotes.push('<strong>Kình Dương</strong> (ý chí quyết liệt, dám đương đầu, nhưng dễ nóng nảy và bướng bỉnh khi căng thẳng)');
+      if (flatSha.includes('Khôi Canh')) shaNotes.push('<strong>Khôi Canh</strong> (thông minh, bản lĩnh, ghét sự giả dối và không chịu khuất phục trước áp lực)');
+      if (flatSha.includes('Đào Hoa') || flatSha.includes('Hồng Loan')) shaNotes.push('<strong>Đào Hoa / Hồng Loan</strong> (có sức hút tự nhiên, giàu cảm xúc, nhạy bén trong giao tiếp)');
+      if (flatSha.includes('Văn Xương')) shaNotes.push('<strong>Văn Xương</strong> (ham học, tiếp thu nhanh, có khả năng diễn đạt và phân tích tốt)');
+      if (flatSha.includes('Dịch Mã')) shaNotes.push('<strong>Dịch Mã</strong> (năng động, thích thay đổi và dịch chuyển, khó ngồi yên một chỗ quá lâu)');
+
+      // 5. Tổng hợp Điểm Mạnh & Điểm Cần Tiết Chế
+      const strengths = [];
+      const cautions = [];
+
+      if (isStrong) {
+        strengths.push('Nội lực vững, có chính kiến, dám tự quyết và chịu được sức ép.');
+        cautions.push('Tránh quá cứng nhắc hoặc bảo thủ; nên lắng nghe góc nhìn trái chiều để bớt va chạm.');
+      } else if (isWeak) {
+        strengths.push('Tinh tế, biết lắng nghe, mềm mỏng trong ứng xử và giàu sự thấu cảm.');
+        cautions.push('Rèn sự dứt khoát, tránh cả nể hoặc tự ôm quá nhiều áp lực dẫn tới mệt mỏi tâm lý.');
+      } else {
+        strengths.push('Tâm tính cân bằng, biết dung hòa giữa lý trí và cảm xúc.');
+        cautions.push('Duy trì mục tiêu dài hạn rõ ràng để tránh dàn trải năng lượng.');
+      }
+
+      if (topGroup.key === 'peer') {
+        strengths.push('Sống nghĩa tình, tự lập và bền bỉ khi theo đuổi mục tiêu.');
+        if (topIsBad) cautions.push('Kiểm soát cái tôi khi tranh luận và tỉnh táo trong chuyện tiền bạc với bạn bè.');
+      } else if (topGroup.key === 'wea') {
+        strengths.push('Thực tế, nhanh nhạy với cơ hội và biết đánh giá hiệu quả công việc.');
+        if (topIsBad) cautions.push('Đừng để áp lực tài chính làm nóng vội; tránh ôm đồm quá sức.');
+      } else if (topGroup.key === 'off') {
+        strengths.push('Có kỷ luật, trách nhiệm cao và giữ chữ tín.');
+        if (topIsBad) cautions.push('Học cách thả lỏng, giảm cầu toàn để tránh căng thẳng kéo dài.');
+      } else if (topGroup.key === 'out') {
+        strengths.push('Sáng tạo, linh hoạt và giàu khả năng biểu đạt.');
+        if (topIsBad) cautions.push('Tiết chế lời nói khi nóng giận, giữ sự khéo léo với cấp trên.');
+      } else {
+        strengths.push('Điềm tĩnh, sâu sắc và ham học hỏi.');
+        if (topIsBad) cautions.push('Giảm suy nghĩ quá mức, hành động sớm hơn thay vì chờ mọi thứ hoàn hảo.');
+      }
+
+      if (flatSha.includes('Cô Thần') || flatSha.includes('Quả Tú') || flatSha.includes('Hoa Cái')) {
+        cautions.push('Chủ động chia sẻ cảm xúc với người thân thiết thay vì giấu kín một mình.');
+      }
+
+      return `
+        <div class="p-4 sm:p-5 rounded-2xl bg-white border border-stone-200 space-y-3">
+          <h3 class="font-bold text-stone-900">3. Luận Giải Tính Cách &amp; Nội Tâm Chuyên Sâu</h3>
+          <div class="space-y-2 text-xs sm:text-sm text-stone-700 leading-relaxed">
+            <p>• <strong>Cốt cách bản mệnh (${dmName} ${dmElem} — ${analysis.dmLevel}):</strong> ${dmCoreMap[dmIdx][stateKey]}</p>
+            <p>• <strong>Phong cách hành xử nổi trội (${topGroup.name} vượng nhất — ${topIsGood ? 'Dụng/Hỷ Thần' : (topIsBad ? 'Kỵ Thần' : 'Nhàn Thần')}):</strong> ${dominantBehavior}</p>
+            <p>• <strong>Thế giới nội tâm (Nhật Chi ${BRANCHES[pillars[2].branch].name} — bản khí ${dbMainGod}):</strong> ${innerWorldMap[dbMainGod] || ''}</p>
+            ${shaNotes.length ? `<p>• <strong>Dấu ấn Thần Sát lên tâm tính:</strong> ${shaNotes.join('; ')}.</p>` : ''}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+              <div class="text-xs font-bold text-emerald-800 uppercase tracking-wider mb-1.5">Điểm mạnh nổi bật</div>
+              <ul class="text-xs text-stone-700 space-y-1 list-disc pl-4">
+                ${strengths.map(s => `<li>${s}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/80">
+              <div class="text-xs font-bold text-amber-900 uppercase tracking-wider mb-1.5">Điểm cần tiết chế</div>
+              <ul class="text-xs text-stone-700 space-y-1 list-disc pl-4">
+                ${cautions.map(c => `<li>${c}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderAllTabs(data) {
       const { pillars, interactions, analysis, input, shenSha } = data;
       const dmIdx = pillars[2].stem;
@@ -2299,6 +2519,8 @@
         'Quý Thủy (Mưa Xuân): Ôn hòa, giàu trực giác, thấu cảm sâu sắc, giỏi mưu lược và thích ứng khéo léo. Hợp Tân Kim phát nguồn và Bính Hỏa chiếu rọi.'
       ][dmIdx];
 
+      const personalityHtml = buildPersonalityAnalysis(data);
+
       document.getElementById('tab-overview').innerHTML = `
         <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-stone-200 space-y-2">
           <h3 class="font-bold text-stone-900">1. Khí Tượng Nhật Chủ: ${STEMS[dmIdx].name} ${analysis.dmElem} (Sinh tiết ${data.currentSolarTerm})</h3>
@@ -2308,8 +2530,9 @@
           <h3 class="font-bold text-stone-900">2. Cách Cục Nguyệt Lệnh: ${cachCuc} Cách</h3>
           <p>Bản khí Nguyệt Lệnh (${BRANCHES[pillars[1].branch].name}) mang Thập Thần <strong>${cachCuc}</strong>, định hình phong cách hành xử và môi trường phát triển cốt lõi của mệnh chủ. Kết hợp với trạng thái <strong>${analysis.dmLevel}</strong>, mệnh chủ nên lấy hành <strong class="${yongMeta.cls}">${analysis.yongShen}</strong> làm kim chỉ nam điều phối toàn cục.</p>
         </div>
+        ${personalityHtml}
         <div class="space-y-2">
-          <h3 class="font-bold text-stone-900">3. Tương Tác Hợp · Xung · Hình · Phá · Hại Trong Nguyên Cục</h3>
+          <h3 class="font-bold text-stone-900">4. Tương Tác Hợp · Xung · Hình · Phá · Hại Trong Nguyên Cục</h3>
           <div class="flex flex-wrap gap-2">
             ${interactions.length ? interactions.map(it => {
               const cls = it.type === 'good' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : (it.type === 'bad' ? 'bg-rose-50 text-rose-800 border-rose-200' : 'bg-amber-50 text-amber-800 border-amber-200');
