@@ -672,6 +672,28 @@
         </section>
       </div>
 
+      <!-- 3.2B. CÁCH CỤC & Ý NGHĨA THẬP THẦN | HỢP · XUNG · HÌNH · PHÁ · HẠI TRONG MỆNH -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 print-break-avoid">
+        <!-- Cột trái: Cách Cục & Ý Nghĩa Thập Thần Trong Lá Số -->
+        <section class="lg:col-span-6 bg-white rounded-3xl border border-[#8B1E24]/30 shadow-sm p-5 sm:p-6">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-[#8B1E24] mb-1">CÁCH CỤC</div>
+          <h2 id="ccTitle" class="font-serif text-xl sm:text-2xl font-extrabold text-stone-900 leading-tight"></h2>
+          <p id="ccSubtitle" class="text-xs sm:text-sm text-stone-600 mt-1 mb-4"></p>
+
+          <div class="text-[11px] font-bold uppercase tracking-widest text-[#8B1E24] mb-2.5">Ý NGHĨA THẬP THẦN TRONG LÁ SỐ</div>
+          <ul id="ccTenGodsList" class="space-y-2 text-xs sm:text-[13px] text-stone-700 leading-relaxed list-disc pl-4"></ul>
+        </section>
+
+        <!-- Cột phải: Hợp · Xung · Hình · Phá · Hại Trong Mệnh -->
+        <section class="lg:col-span-6 bg-white rounded-3xl border border-[#8B1E24]/30 shadow-sm p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-widest text-[#8B1E24] mb-3">HỢP · XUNG · HÌNH · PHÁ · HẠI</div>
+            <div id="natalRelationsList" class="space-y-2.5"></div>
+          </div>
+          <div id="natalKongWangNote" class="mt-4 pt-3 border-t border-stone-100 text-xs sm:text-[13px] text-stone-600"></div>
+        </section>
+      </div>
+
       <!-- 3.3. MỤC RIÊNG: PHÂN TÍCH ĐẠI VẬN & LƯU NIÊN CHUYÊN SÂU (NẰM TRÊN 5 CHUYÊN MỤC) -->
       <section class="bg-white rounded-3xl border border-stone-200 shadow-sm p-5 sm:p-7 print-break-avoid">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-stone-100">
@@ -1542,6 +1564,7 @@
 
       renderMenhBan(data);
       renderElementsAndDM(data.analysis);
+      renderCachCucAndRelations(data);
       renderLuckAnalysisSection(data);
       renderAllTabs(data);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1811,6 +1834,313 @@
         <p>• ${analysis.layer2}</p>
         <p>• ${analysis.layer3}</p>
       `;
+    }
+
+    const TEN_GOD_DESC = {
+      'Tỷ Kiên':    'Tự lập, kiên định, trọng bạn bè đồng nghiệp; dễ cạnh tranh ngang hàng.',
+      'Kiếp Tài':   'Cạnh tranh, dám liều, giỏi giao tế; dễ hao tài vì người khác.',
+      'Thực Thần':  'Tài năng, sự hưởng thụ, phúc lộc; ôn hòa, giàu óc sáng tạo.',
+      'Thương Quan':'Tài hoa, lý lẽ sắc bén, thích phá lệ; dễ va chạm với bề trên.',
+      'Chính Tài':  'Tiền lương, tài sản bền; cần kiệm, thực tế; với nam còn chỉ người vợ.',
+      'Thiên Tài':  'Tài lộc bất ngờ, kinh doanh, xoay vòng vốn; hào phóng, năng động.',
+      'Chính Quan': 'Danh dự, kỷ luật, chức vị, khuôn phép; với nữ còn chỉ người chồng.',
+      'Thất Sát':   'Áp lực, quyền uy, thử thách; gan dạ, quyết liệt khi được chế ngự.',
+      'Chính Ấn':   'Mẹ, học vấn, bằng cấp, sự che chở; nhân hậu, ham học.',
+      'Thiên Ấn':   'Trực giác, chuyên môn độc đáo, tư duy khác biệt; dễ đa nghi, cô độc.'
+    };
+
+    function determineCachCuc(pillars, analysis) {
+      const dmStem = pillars[2].stem;
+      const mbIdx = pillars[1].branch;
+      const mbName = BRANCHES[mbIdx].name;
+      const hidden = BRANCHES[mbIdx].hidden;
+      const mainH = hidden.find(h => h.main);
+      const otherH = hidden.filter(h => !h.main).sort((a, b) => b.r - a.r); // Trung khí trước, Dư khí sau
+      const visibleStems = [pillars[0].stem, pillars[1].stem, pillars[3].stem];
+
+      // 1. Kiểm tra Tòng Cách trước
+      if (analysis.tongStatus === 'Tòng Vượng') {
+        return {
+          title: 'Tòng Vượng cách',
+          subtitle: `Nhật Chủ ${STEMS[dmStem].name} ${analysis.dmElem} cực vượng (${analysis.supportPct}%), thuận theo thế cường vượng toàn cục`
+        };
+      }
+      if (analysis.tongStatus === 'Tòng Nhược') {
+        const yongRole = getTenGod(dmStem, STEMS.findIndex(s => s.elem === analysis.yongShen), false);
+        const tongName = yongRole.includes('Tài') ? 'Tòng Tài cách' : (yongRole.includes('Quan') || yongRole.includes('Sát') ? 'Tòng Sát cách' : 'Tòng Nhi cách');
+        return {
+          title: tongName,
+          subtitle: `Nhật Chủ vô căn (${analysis.supportPct}%), thuận theo khí vượng nhất hành ${analysis.yongShen}`
+        };
+      }
+
+      // 2. Xét Bản khí Nguyệt Lệnh có phải Tỷ Kiên (Kiến Lộc) hoặc Kiếp Tài (Nguyệt Kiếp / Dương Nhận)
+      const mainGod = getTenGod(dmStem, mainH.s, false);
+      if (mainGod === 'Tỷ Kiên') {
+        return {
+          title: 'Kiến Lộc cách',
+          subtitle: `Lệnh tháng ${mbName}, bản khí ${STEMS[mainH.s].name} là Tỷ Kiên (Lộc của Nhật Chủ)`
+        };
+      }
+      if (mainGod === 'Kiếp Tài') {
+        const isYangDM = (dmStem % 2 === 0);
+        return {
+          title: isYangDM ? 'Dương Nhận cách' : 'Nguyệt Kiếp cách',
+          subtitle: `Lệnh tháng ${mbName}, bản khí ${STEMS[mainH.s].name} là Kiếp Tài${isYangDM ? ' (Dương Nhận đắc lệnh)' : ''}`
+        };
+      }
+
+      // 3. Quy tắc Chính Cách chuẩn Tử Bình Chân Thuyên: ưu tiên Bản khí lộ → Trung khí lộ → Dư khí lộ → Bản khí không lộ
+      if (visibleStems.includes(mainH.s)) {
+        return {
+          title: `${mainGod} cách`,
+          subtitle: `Lệnh tháng ${mbName}, lấy ${STEMS[mainH.s].name} (lộ ra thiên can)`
+        };
+      }
+      for (const h of otherH) {
+        if (visibleStems.includes(h.s)) {
+          const gName = getTenGod(dmStem, h.s, false);
+          if (gName !== 'Tỷ Kiên' && gName !== 'Kiếp Tài') {
+            return {
+              title: `${gName} cách`,
+              subtitle: `Lệnh tháng ${mbName}, lấy ${STEMS[h.s].name} (tàng can lộ ra thiên can)`
+            };
+          }
+        }
+      }
+      return {
+        title: `${mainGod} cách`,
+        subtitle: `Lệnh tháng ${mbName}, lấy bản khí ${STEMS[mainH.s].name} (ẩn trong địa chi)`
+      };
+    }
+
+    function detectDetailedNatalRelations(pillars) {
+      const items = [];
+      const pNames = ['năm', 'tháng', 'ngày', 'giờ'];
+      const monthElem = BRANCHES[pillars[1].branch].elem;
+      const brList = pillars.map(p => p.branch);
+      const brPositions = (b) => pillars.map((p, idx) => p.branch === b ? pNames[idx] : null).filter(Boolean);
+
+      // 1. Tam Hội Cục (3 chi phương vị đủ trong 4 trụ)
+      SAN_HUI.forEach(sh => {
+        if (sh.arr.every(x => brList.includes(x))) {
+          const pos = sh.arr.map(x => `${BRANCHES[x].name} (${brPositions(x).join('/')})`).join(' – ');
+          items.push({
+            badge: 'Tam hội',
+            badgeCls: 'bg-emerald-100 text-emerald-800',
+            pair: pos,
+            desc: `hội phương ${sh.el}, khí thế cực mạnh và đồng nhất`
+          });
+        }
+      });
+
+      // 2. Tam Hợp Cục & Bán Hợp
+      SAN_HE.forEach(sh => {
+        const present = sh.arr.filter(x => brList.includes(x));
+        if (present.length === 3) {
+          const pos = sh.arr.map(x => `${BRANCHES[x].name} (${brPositions(x).join('/')})`).join(' – ');
+          const hoa = (monthElem === sh.el || elemGenerates(monthElem, sh.el));
+          items.push({
+            badge: 'Tam hợp',
+            badgeCls: 'bg-emerald-100 text-emerald-800',
+            pair: pos,
+            desc: `${hoa ? `hợp hóa ${sh.el} đắc lệnh` : `tụ cục ${sh.el}`}, quy tụ nguồn lực mạnh mẽ`
+          });
+        } else if (present.length === 2 && present.includes(sh.arr[1])) {
+          // Bán Hợp (phải có Trung Thần sh.arr[1])
+          const bA = present[0], bB = present[1];
+          const pA = brPositions(bA), pB = brPositions(bB);
+          items.push({
+            badge: 'Bán hợp',
+            badgeCls: 'bg-emerald-50 text-emerald-800',
+            pair: `${BRANCHES[bA].name} – ${BRANCHES[bB].name} (${pA[0]} – ${pB[0]})`,
+            desc: `bán hợp ${sh.el}, tăng cường kết nối và trợ lực`
+          });
+        }
+      });
+
+      // 3. Tam Hình đầy đủ (Dần–Tỵ–Thân, Sửu–Tuất–Mùi)
+      const fullXingGroups = [
+        { arr: [2, 5, 8], name: 'Vô Ân Chi Hình' },
+        { arr: [1, 10, 7], name: 'Trì Thế Chi Hình' }
+      ];
+      const coveredFullXingPairs = new Set();
+      fullXingGroups.forEach(g => {
+        if (g.arr.every(x => brList.includes(x))) {
+          const pos = g.arr.map(x => `${BRANCHES[x].name} (${brPositions(x).join('/')})`).join(' – ');
+          items.push({
+            badge: 'Tam hình',
+            badgeCls: 'bg-amber-100 text-amber-900',
+            pair: pos,
+            desc: `${g.name}, dễ phát sinh áp lực, tranh chấp hoặc trắc trở`
+          });
+          for (let a = 0; a < 3; a++) for (let b = a + 1; b < 3; b++) {
+            coveredFullXingPairs.add(`${Math.min(g.arr[a], g.arr[b])}-${Math.max(g.arr[a], g.arr[b])}`);
+          }
+        }
+      });
+
+      // 4. Quét từng cặp trụ (i < j): Can Hợp/Hóa, Can Xung, Lục Hợp, Lục Xung, Tương Hình, Tự Hình, Lục Phá, Lục Hại
+      for (let i = 0; i < 4; i++) {
+        for (let j = i + 1; j < 4; j++) {
+          const s1 = pillars[i].stem, s2 = pillars[j].stem;
+          const b1 = pillars[i].branch, b2 = pillars[j].branch;
+          const posLabel = `(${pNames[i]} – ${pNames[j]})`;
+
+          // Thiên Can Ngũ Hợp (kèm xét Hóa)
+          for (const [x, y, h] of STEM_HE) {
+            if ((s1 === x && s2 === y) || (s1 === y && s2 === x)) {
+              const isAdjacent = (j === i + 1);
+              const hoaThanh = isAdjacent && (monthElem === h || elemGenerates(monthElem, h));
+              items.push({
+                badge: hoaThanh ? 'Can hợp hóa' : 'Can hợp',
+                badgeCls: 'bg-emerald-100 text-emerald-800',
+                pair: `${STEMS[s1].name} – ${STEMS[s2].name} ${posLabel}`,
+                desc: hoaThanh
+                  ? `hợp hóa ${h} đắc lệnh, chuyển hóa khí cục rõ rệt`
+                  : `hợp hướng ${h}${isAdjacent ? ' (hợp trói, ràng buộc lẫn nhau)' : ' (cách vị, lực hợp nhẹ)'}`
+              });
+            }
+          }
+
+          // Thiên Can Tương Xung
+          for (const [x, y] of STEM_CHONG) {
+            if ((s1 === x && s2 === y) || (s1 === y && s2 === x)) {
+              items.push({
+                badge: 'Can xung',
+                badgeCls: 'bg-rose-100 text-rose-800',
+                pair: `${STEMS[s1].name} – ${STEMS[s2].name} ${posLabel}`,
+                desc: 'hai can khắc nhau, ý hướng trái chiều'
+              });
+            }
+          }
+
+          // Địa Chi Lục Hợp
+          for (const [x, y, h] of BR_HE) {
+            if ((b1 === x && b2 === y) || (b1 === y && b2 === x)) {
+              items.push({
+                badge: 'Lục hợp',
+                badgeCls: 'bg-emerald-100 text-emerald-800',
+                pair: `${BRANCHES[b1].name} – ${BRANCHES[b2].name} ${posLabel}`,
+                desc: `hợp ${h}, chủ hòa thuận, được trợ giúp`
+              });
+            }
+          }
+
+          // Địa Chi Lục Xung
+          for (const [x, y] of BR_CHONG) {
+            if ((b1 === x && b2 === y) || (b1 === y && b2 === x)) {
+              const isGrave = [1, 4, 7, 10].includes(b1) && [1, 4, 7, 10].includes(b2);
+              items.push({
+                badge: 'Lục xung',
+                badgeCls: 'bg-rose-100 text-rose-800',
+                pair: `${BRANCHES[b1].name} – ${BRANCHES[b2].name} ${posLabel}`,
+                desc: isGrave
+                  ? 'xung khai mộ khố, dễ biến động mạnh về tài sản hoặc môi trường'
+                  : 'hai chi đối xung, dễ dịch chuyển, bất ổn và thay đổi đột ngột'
+              });
+            }
+          }
+
+          // Địa Chi Tương Hình (bỏ qua nếu đã báo Tam Hình đầy đủ)
+          const pairKey = `${Math.min(b1, b2)}-${Math.max(b1, b2)}`;
+          if (!coveredFullXingPairs.has(pairKey)) {
+            for (const [x, y, xingLabel] of BR_XING) {
+              if ((b1 === x && b2 === y) || (b1 === y && b2 === x)) {
+                items.push({
+                  badge: 'Tương hình',
+                  badgeCls: 'bg-amber-100 text-amber-900',
+                  pair: `${BRANCHES[b1].name} – ${BRANCHES[b2].name} ${posLabel}`,
+                  desc: `${xingLabel.toLowerCase()}, dễ gặp áp lực, rắc rối hoặc hao tổn tinh thần`
+                });
+              }
+            }
+          }
+
+          // Địa Chi Tự Hình
+          if (b1 === b2 && SELF_XING.includes(b1)) {
+            items.push({
+              badge: 'Tự hình',
+              badgeCls: 'bg-amber-100 text-amber-900',
+              pair: `${BRANCHES[b1].name} – ${BRANCHES[b2].name} ${posLabel}`,
+              desc: 'tự tạo áp lực, dễ băn khoăn hoặc tự làm khó bản thân'
+            });
+          }
+
+          // Địa Chi Lục Phá
+          for (const [x, y] of BR_PHA) {
+            if ((b1 === x && b2 === y) || (b1 === y && b2 === x)) {
+              items.push({
+                badge: 'Lục phá',
+                badgeCls: 'bg-rose-100 text-rose-800',
+                pair: `${BRANCHES[b1].name} – ${BRANCHES[b2].name} ${posLabel}`,
+                desc: 'việc dễ dở dang, sứt mẻ'
+              });
+            }
+          }
+
+          // Địa Chi Lục Hại
+          for (const [x, y] of BR_HAI) {
+            if ((b1 === x && b2 === y) || (b1 === y && b2 === x)) {
+              items.push({
+                badge: 'Lục hại',
+                badgeCls: 'bg-rose-100 text-rose-800',
+                pair: `${BRANCHES[b1].name} – ${BRANCHES[b2].name} ${posLabel}`,
+                desc: 'ngấm ngầm tổn hại, dễ hiểu lầm'
+              });
+            }
+          }
+        }
+      }
+
+      return items;
+    }
+
+    function renderCachCucAndRelations(data) {
+      const { pillars, analysis, nhatKhongPair } = data;
+      const dmStem = pillars[2].stem;
+
+      // 1. Cột trái: Cách Cục & Ý Nghĩa Thập Thần Trong Lá Số
+      const cc = determineCachCuc(pillars, analysis);
+      document.getElementById('ccTitle').textContent = cc.title;
+      document.getElementById('ccSubtitle').textContent = cc.subtitle;
+
+      const presentGods = [];
+      const addGod = (stemIdx) => {
+        const g = getTenGod(dmStem, stemIdx, false);
+        if (g && !presentGods.includes(g)) presentGods.push(g);
+      };
+      // Ưu tiên 3 Thiên Can lộ trước (Năm, Tháng, Giờ), sau đó đến Tàng Can trong 4 Địa Chi
+      [0, 1, 3].forEach(i => addGod(pillars[i].stem));
+      pillars.forEach(p => BRANCHES[p.branch].hidden.forEach(h => addGod(h.s)));
+
+      document.getElementById('ccTenGodsList').innerHTML = presentGods.map(g => `
+        <li><strong class="text-stone-900">${g}:</strong> ${TEN_GOD_DESC[g] || ''}</li>
+      `).join('');
+
+      // 2. Cột phải: Hợp · Xung · Hình · Phá · Hại Trong Mệnh + Không Vong
+      const rels = detectDetailedNatalRelations(pillars);
+      const relContainer = document.getElementById('natalRelationsList');
+      if (rels.length) {
+        relContainer.innerHTML = rels.map(r => `
+          <div class="flex items-start gap-2.5 text-xs sm:text-[13px] leading-relaxed">
+            <span class="shrink-0 px-2.5 py-0.5 rounded-md text-[11px] font-bold ${r.badgeCls}">${r.badge}</span>
+            <div class="text-stone-700">
+              <strong class="text-stone-900">${r.pair}</strong> — ${r.desc}
+            </div>
+          </div>
+        `).join('');
+      } else {
+        relContainer.innerHTML = `<p class="text-xs sm:text-sm text-stone-500 italic">Nguyên cục bình hòa, không xuất hiện tổ hợp Hợp, Xung, Hình, Phá, Hại trực tiếp.</p>`;
+      }
+
+      const kwNames = `${BRANCHES[nhatKhongPair[0]].name}, ${BRANCHES[nhatKhongPair[1]].name}`;
+      const pNames = ['Trụ Năm', 'Trụ Tháng', 'Trụ Ngày', 'Trụ Giờ'];
+      const hitPillars = pillars
+        .map((p, i) => (i !== 2 && nhatKhongPair.includes(p.branch)) ? `${pNames[i]} (${BRANCHES[p.branch].name})` : null)
+        .filter(Boolean);
+      document.getElementById('natalKongWangNote').innerHTML =
+        `Không vong (theo trụ ngày): <strong class="text-stone-800">${kwNames}</strong>.${hitPillars.length ? ` <span class="text-stone-500">(${hitPillars.join(', ')} rơi vào Không vong)</span>` : ''}`;
     }
 
     function renderLuckAnalysisSection(data) {
