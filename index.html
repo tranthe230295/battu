@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,7 +12,9 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Noto+Serif:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Noto+Serif:wght@600;700;800&display=swap"
+    rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -40,11 +43,25 @@
     }
 
     /* Tông màu Ngũ Hành chuẩn thống nhất toàn trang */
-    .el-kim  { color: #64748B; }
-    .el-moc  { color: #15803D; }
-    .el-thuy { color: #1E3A8A; }
-    .el-hoa  { color: #DC2626; }
-    .el-tho  { color: #C27803; }
+    .el-kim {
+      color: #64748B;
+    }
+
+    .el-moc {
+      color: #15803D;
+    }
+
+    .el-thuy {
+      color: #1E3A8A;
+    }
+
+    .el-hoa {
+      color: #DC2626;
+    }
+
+    .el-tho {
+      color: #C27803;
+    }
 
     /* Bảng Tứ Trụ Mệnh Bàn sang trọng, chuẩn cấu trúc bản cũ */
     .menh-ban-export-box {
@@ -53,6 +70,7 @@
       font-family: 'Be Vietnam Pro', sans-serif;
       position: relative;
     }
+
     .mb-outer-frame {
       border: 2px solid #8B1E24;
       padding: 4px;
@@ -61,6 +79,7 @@
       position: relative;
       box-shadow: 0 10px 30px -10px rgba(139, 30, 36, 0.14);
     }
+
     .mb-inner-frame {
       border: 1px solid #B8860B;
       border-radius: 6px;
@@ -68,17 +87,20 @@
       background: #ffffff;
       position: relative;
     }
+
     .mb-table {
       width: 100%;
       border-collapse: collapse;
       background-color: transparent;
     }
+
     .mb-table th,
     .mb-table td {
       border: 1px solid #cbd5e1;
       text-align: center;
       vertical-align: middle;
     }
+
     .mb-label-col {
       width: 88px;
       font-weight: 700;
@@ -88,16 +110,20 @@
       letter-spacing: 0.03em;
       padding: 6px 4px;
     }
+
     .mb-cell-active {
       background-color: #FEF3C7 !important;
     }
+
     .mb-clickable {
       cursor: pointer;
       transition: background-color 0.15s ease;
     }
+
     .mb-clickable:hover {
       background-color: #FFFBEB;
     }
+
     .menh-ban-watermark {
       position: absolute;
       inset: 0;
@@ -108,43 +134,83 @@
       opacity: 0.032;
       z-index: 0;
     }
+
     .menh-ban-content {
       position: relative;
       z-index: 1;
     }
 
-    /* Thanh cuộn tinh tế */
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #F3EFE8; }
-    ::-webkit-scrollbar-thumb { background: #D6CFC2; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #8B1E24; }
+    .mb-clickable {
+      padding-top: 0.4rem !important;
+      padding-bottom: 0.4rem !important;
+    }
 
-    .fade-in { animation: fadeIn 0.35s ease-out forwards; }
+    /* Thanh cuộn tinh tế */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #F3EFE8;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #D6CFC2;
+      border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8B1E24;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     @media print {
-      body { background: #fff !important; background-image: none !important; }
-      .no-print { display: none !important; }
-      .print-break-avoid { break-inside: avoid; }
+      body {
+        background: #fff !important;
+        background-image: none !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-break-avoid {
+        break-inside: avoid;
+      }
     }
   </style>
 </head>
+
 <body class="min-h-screen flex flex-col antialiased selection:bg-rose-100 selection:text-rose-900">
 
   <!-- TOP NAVIGATION -->
   <header class="bg-white/95 backdrop-blur-md border-b border-stone-200/90 sticky top-0 z-30 no-print">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 cursor-pointer" onclick="backToLanding()">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#8B1E24] to-[#581116] text-amber-50 flex items-center justify-center shadow-sm shrink-0 border border-amber-500/30">
+        <div
+          class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#8B1E24] to-[#581116] text-amber-50 flex items-center justify-center shadow-sm shrink-0 border border-amber-500/30">
           <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none">
-            <path d="M32 10C26 20 24 30 32 42C40 30 38 20 32 10Z" fill="#FDE68A" fill-opacity="0.95"/>
-            <path d="M32 42C20 36 14 26 14 18C22 22 28 30 32 42Z" fill="#FDA4AF" fill-opacity="0.85"/>
-            <path d="M32 42C44 36 50 26 50 18C42 22 36 30 32 42Z" fill="#FDA4AF" fill-opacity="0.85"/>
-            <path d="M32 44C18 44 10 38 8 30C16 32 24 37 32 44Z" fill="#F43F5E" fill-opacity="0.8"/>
-            <path d="M32 44C46 44 54 38 56 30C48 32 40 37 32 44Z" fill="#F43F5E" fill-opacity="0.8"/>
+            <path d="M32 10C26 20 24 30 32 42C40 30 38 20 32 10Z" fill="#FDE68A" fill-opacity="0.95" />
+            <path d="M32 42C20 36 14 26 14 18C22 22 28 30 32 42Z" fill="#FDA4AF" fill-opacity="0.85" />
+            <path d="M32 42C44 36 50 26 50 18C42 22 36 30 32 42Z" fill="#FDA4AF" fill-opacity="0.85" />
+            <path d="M32 44C18 44 10 38 8 30C16 32 24 37 32 44Z" fill="#F43F5E" fill-opacity="0.8" />
+            <path d="M32 44C46 44 54 38 56 30C48 32 40 37 32 44Z" fill="#F43F5E" fill-opacity="0.8" />
           </svg>
         </div>
         <div>
@@ -159,19 +225,24 @@
 
       <!-- Thanh nút điều khiển khi đang xem kết quả -->
       <div id="resultTopActions" class="hidden items-center gap-2">
-        <button type="button" onclick="exportMenhBanPNG()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-white bg-[#8B1E24] hover:bg-[#6E161B] rounded-xl shadow-xs transition cursor-pointer">
+        <button type="button" onclick="exportMenhBanPNG()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-white bg-[#8B1E24] hover:bg-[#6E161B] rounded-xl shadow-xs transition cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
           </svg>
           <span>Xuất Ảnh (PNG HD)</span>
         </button>
-        <button type="button" onclick="window.print()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-stone-700 bg-stone-100 hover:bg-stone-200 rounded-xl transition cursor-pointer">
+        <button type="button" onclick="window.print()"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-stone-700 bg-stone-100 hover:bg-stone-200 rounded-xl transition cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
           </svg>
           <span>In / PDF</span>
         </button>
-        <button type="button" onclick="backToLanding()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-[#8B1E24] bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl transition cursor-pointer">
+        <button type="button" onclick="backToLanding()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-[#8B1E24] bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl transition cursor-pointer">
           <span>Lập Lá Số Khác</span>
         </button>
       </div>
@@ -179,7 +250,8 @@
   </header>
 
   <!-- TOAST THÔNG BÁO -->
-  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-stone-900 text-white text-sm shadow-xl flex items-center gap-2 no-print">
+  <div id="toastBox"
+    class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-stone-900 text-white text-sm shadow-xl flex items-center gap-2 no-print">
     <span id="toastText"></span>
   </div>
 
@@ -191,66 +263,85 @@
     <!-- ===================================================================== -->
     <section id="heroAndFormSection" class="no-print space-y-6">
       <!-- Hero Banner -->
-      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#8B1E24] via-[#6E161B] to-[#3B0A0D] text-amber-50 p-6 sm:p-10 shadow-lg border border-amber-500/20">
-        <div class="absolute -right-16 -top-16 w-72 h-72 rounded-full bg-amber-400/10 blur-3xl pointer-events-none"></div>
-        <div class="absolute -left-16 -bottom-16 w-64 h-64 rounded-full bg-rose-400/10 blur-3xl pointer-events-none"></div>
+      <div
+        class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#8B1E24] via-[#6E161B] to-[#3B0A0D] text-amber-50 p-6 sm:p-10 shadow-lg border border-amber-500/20">
+        <div class="absolute -right-16 -top-16 w-72 h-72 rounded-full bg-amber-400/10 blur-3xl pointer-events-none">
+        </div>
+        <div class="absolute -left-16 -bottom-16 w-64 h-64 rounded-full bg-rose-400/10 blur-3xl pointer-events-none">
+        </div>
         <div class="relative z-10 max-w-3xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-amber-300/30 text-amber-200 text-xs font-semibold tracking-wider uppercase mb-3">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-amber-300/30 text-amber-200 text-xs font-semibold tracking-wider uppercase mb-3">
             <span>✦ Học Thuật Tứ Trụ Tử Bình Chính Tông</span>
           </div>
           <h2 class="font-serif text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white">
             Lập Tứ Trụ Mệnh Bàn &amp; Luận Giải Bát Tự Chuyên Sâu
           </h2>
           <p class="text-sm sm:text-base text-rose-100/90 mt-3 leading-relaxed">
-            Tính toán chuẩn xác từng phút giao Tiết Khí theo thiên văn học, định lượng Ngũ Hành đa tầng, kiểm tra Tòng Cách nghiêm ngặt và soi vận trình Đại Vận – Lưu Niên trực quan.
+            Tính toán chuẩn xác từng phút giao Tiết Khí theo thiên văn học, định lượng Ngũ Hành đa tầng, kiểm tra Tòng
+            Cách nghiêm ngặt và soi vận trình Đại Vận – Lưu Niên trực quan.
           </p>
         </div>
       </div>
 
       <!-- Form Nhập Thông Tin -->
       <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-5 sm:p-8">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-stone-100">
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-stone-100">
           <div>
             <h3 class="font-serif text-lg sm:text-xl font-bold text-stone-900 flex items-center gap-2">
               <span class="w-1.5 h-5 bg-[#8B1E24] rounded-full inline-block"></span>
               Nhập Thông Tin Ngày Giờ Sinh (Dương Lịch)
             </h3>
-            <p class="text-xs text-stone-500 mt-0.5">Hỗ trợ năm 1900–2100. Hệ thống tự động quy đổi Âm Lịch Việt Nam (GMT+7.0) và Tiết Khí.</p>
+            <p class="text-xs text-stone-500 mt-0.5">Hỗ trợ năm 1900–2100. Hệ thống tự động quy đổi Âm Lịch Việt Nam
+              (GMT+7.0) và Tiết Khí.</p>
           </div>
         </div>
 
-        <div id="formError" class="hidden mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm"></div>
+        <div id="formError" class="hidden mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm">
+        </div>
 
         <form id="baziForm" class="space-y-5">
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <!-- Họ tên -->
             <div>
-              <label for="fullName" class="block text-xs font-semibold text-stone-600 uppercase tracking-wider mb-1.5">Họ và tên</label>
-              <input type="text" id="fullName" placeholder="Nguyễn Văn A" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-stone-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8B1E24]/20 focus:border-[#8B1E24] transition" />
+              <label for="fullName"
+                class="block text-xs font-semibold text-stone-600 uppercase tracking-wider mb-1.5">Họ và tên</label>
+              <input type="text" id="fullName" placeholder="Nguyễn Văn A"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-stone-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8B1E24]/20 focus:border-[#8B1E24] transition" />
             </div>
 
             <!-- Giới tính -->
             <div>
-              <label class="block text-xs font-semibold text-stone-600 uppercase tracking-wider mb-1.5">Giới tính</label>
+              <label class="block text-xs font-semibold text-stone-600 uppercase tracking-wider mb-1.5">Giới
+                tính</label>
               <div class="grid grid-cols-2 gap-2">
                 <label class="cursor-pointer">
                   <input type="radio" name="gender" value="male" checked class="peer sr-only" />
-                  <div class="py-2.5 px-3 text-center text-sm font-semibold rounded-xl border border-stone-300 bg-stone-50/50 text-stone-700 peer-checked:bg-[#8B1E24] peer-checked:text-white peer-checked:border-[#8B1E24] transition">Nam</div>
+                  <div
+                    class="py-2.5 px-3 text-center text-sm font-semibold rounded-xl border border-stone-300 bg-stone-50/50 text-stone-700 peer-checked:bg-[#8B1E24] peer-checked:text-white peer-checked:border-[#8B1E24] transition">
+                    Nam</div>
                 </label>
                 <label class="cursor-pointer">
                   <input type="radio" name="gender" value="female" class="peer sr-only" />
-                  <div class="py-2.5 px-3 text-center text-sm font-semibold rounded-xl border border-stone-300 bg-stone-50/50 text-stone-700 peer-checked:bg-[#8B1E24] peer-checked:text-white peer-checked:border-[#8B1E24] transition">Nữ</div>
+                  <div
+                    class="py-2.5 px-3 text-center text-sm font-semibold rounded-xl border border-stone-300 bg-stone-50/50 text-stone-700 peer-checked:bg-[#8B1E24] peer-checked:text-white peer-checked:border-[#8B1E24] transition">
+                    Nữ</div>
                 </label>
               </div>
             </div>
 
             <!-- Ngày Tháng Năm Dương lịch -->
             <div class="lg:col-span-2">
-              <label class="block text-xs font-semibold text-stone-600 uppercase tracking-wider mb-1.5">Ngày / Tháng / Năm sinh (Dương lịch)</label>
+              <label class="block text-xs font-semibold text-stone-600 uppercase tracking-wider mb-1.5">Ngày / Tháng /
+                Năm sinh (Dương lịch)</label>
               <div class="grid grid-cols-3 gap-2">
-                <select id="birthDay" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-stone-50/50 text-sm focus:bg-white focus:outline-none focus:border-[#8B1E24]"></select>
-                <select id="birthMonth" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-stone-50/50 text-sm focus:bg-white focus:outline-none focus:border-[#8B1E24]"></select>
-                <select id="birthYear" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-stone-50/50 text-sm focus:bg-white focus:outline-none focus:border-[#8B1E24]"></select>
+                <select id="birthDay"
+                  class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-stone-50/50 text-sm focus:bg-white focus:outline-none focus:border-[#8B1E24]"></select>
+                <select id="birthMonth"
+                  class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-stone-50/50 text-sm focus:bg-white focus:outline-none focus:border-[#8B1E24]"></select>
+                <select id="birthYear"
+                  class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-stone-50/50 text-sm focus:bg-white focus:outline-none focus:border-[#8B1E24]"></select>
               </div>
             </div>
           </div>
@@ -258,17 +349,22 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
             <!-- Giờ & Phút -->
             <div>
-              <label class="block text-xs font-semibold text-stone-600 uppercase tracking-wider mb-1.5">Giờ &amp; Phút sinh</label>
+              <label class="block text-xs font-semibold text-stone-600 uppercase tracking-wider mb-1.5">Giờ &amp; Phút
+                sinh</label>
               <div class="grid grid-cols-2 gap-2">
-                <select id="birthHour" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-stone-50/50 text-sm focus:bg-white focus:outline-none focus:border-[#8B1E24]"></select>
-                <select id="birthMinute" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-stone-50/50 text-sm focus:bg-white focus:outline-none focus:border-[#8B1E24]"></select>
+                <select id="birthHour"
+                  class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-stone-50/50 text-sm focus:bg-white focus:outline-none focus:border-[#8B1E24]"></select>
+                <select id="birthMinute"
+                  class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-stone-50/50 text-sm focus:bg-white focus:outline-none focus:border-[#8B1E24]"></select>
               </div>
             </div>
 
             <!-- Múi giờ -->
             <div>
-              <label for="timezone" class="block text-xs font-semibold text-stone-600 uppercase tracking-wider mb-1.5">Múi giờ</label>
-              <select id="timezone" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-stone-50/50 text-sm focus:bg-white focus:outline-none focus:border-[#8B1E24]">
+              <label for="timezone"
+                class="block text-xs font-semibold text-stone-600 uppercase tracking-wider mb-1.5">Múi giờ</label>
+              <select id="timezone"
+                class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-stone-50/50 text-sm focus:bg-white focus:outline-none focus:border-[#8B1E24]">
                 <option value="7" selected>GMT+7.0 (Việt Nam)</option>
                 <option value="8">GMT+8.0 (Trung Quốc / Sing)</option>
                 <option value="9">GMT+9.0 (Nhật / Hàn)</option>
@@ -280,10 +376,13 @@
 
             <!-- Giờ Tý muộn -->
             <div class="lg:col-span-2">
-              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-stone-200 bg-stone-50/70 cursor-pointer">
-                <input type="checkbox" id="lateZiNextDay" checked class="w-4 h-4 accent-[#8B1E24] rounded cursor-pointer" />
+              <label
+                class="flex items-center gap-2.5 p-2.5 rounded-xl border border-stone-200 bg-stone-50/70 cursor-pointer">
+                <input type="checkbox" id="lateZiNextDay" checked
+                  class="w-4 h-4 accent-[#8B1E24] rounded cursor-pointer" />
                 <span class="text-xs text-stone-700">
-                  <strong class="text-stone-900">Giờ Tý muộn (23h–24h)</strong> tính sang ngày hôm sau (chuẩn Tứ Trụ hiện đại)
+                  <strong class="text-stone-900">Giờ Tý muộn (23h–24h)</strong> tính sang ngày hôm sau (chuẩn Tứ Trụ
+                  hiện đại)
                 </span>
               </label>
             </div>
@@ -291,19 +390,23 @@
 
           <!-- Nút Submit & Dùng thử mẫu -->
           <div class="pt-2 space-y-3">
-            <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#8B1E24] to-[#A6262D] hover:from-[#72171C] hover:to-[#8B1E24] text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+            <button type="submit"
+              class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#8B1E24] to-[#A6262D] hover:from-[#72171C] hover:to-[#8B1E24] text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
               </svg>
               <span>Lập Lá Số &amp; Luận Giải Chi Tiết</span>
             </button>
 
             <div class="flex flex-wrap items-center justify-center gap-2 text-xs text-stone-500">
               <span>Dùng thử nhanh lá số mẫu:</span>
-              <button type="button" onclick="loadSample(0)" class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 font-medium transition cursor-pointer">
+              <button type="button" onclick="loadSample(0)"
+                class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 font-medium transition cursor-pointer">
                 Mẫu 1: Nữ 24/10/1981 (03:00)
               </button>
-              <button type="button" onclick="loadSample(1)" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-900 border border-rose-200 hover:bg-rose-100 font-medium transition cursor-pointer">
+              <button type="button" onclick="loadSample(1)"
+                class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-900 border border-rose-200 hover:bg-rose-100 font-medium transition cursor-pointer">
                 Mẫu 2: Nam 11/12/1995 (10:30)
               </button>
             </div>
@@ -321,28 +424,41 @@
       <section class="space-y-4">
         <div class="text-center max-w-2xl mx-auto">
           <h3 class="font-serif text-xl sm:text-2xl font-bold text-stone-900">Nền Tảng Học Thuật Chính Tông</h3>
-          <p class="text-xs sm:text-sm text-stone-500 mt-1">Kết hợp thiên văn học hiện đại với nguyên lý cổ điển Tử Bình (Tích Thiên Tủy, Tử Bình Chân Thuyên, Cùng Thông Bảo Giám).</p>
+          <p class="text-xs sm:text-sm text-stone-500 mt-1">Kết hợp thiên văn học hiện đại với nguyên lý cổ điển Tử Bình
+            (Tích Thiên Tủy, Tử Bình Chân Thuyên, Cùng Thông Bảo Giám).</p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-xs hover:border-amber-300 transition">
-            <div class="w-10 h-10 rounded-xl bg-rose-50 text-[#8B1E24] flex items-center justify-center font-serif font-bold text-lg mb-3">Ⅰ</div>
+            <div
+              class="w-10 h-10 rounded-xl bg-rose-50 text-[#8B1E24] flex items-center justify-center font-serif font-bold text-lg mb-3">
+              Ⅰ</div>
             <h4 class="font-bold text-stone-900 text-sm mb-1.5">Tiết Khí Thiên Văn Jean Meeus</h4>
-            <p class="text-xs text-stone-600 leading-relaxed">Tính chính xác kinh độ Mặt Trời đến từng phút để xác định thời điểm giao Lập Xuân và 12 Tiết Khí, đảm bảo lập đúng Trụ Năm và Trụ Tháng.</p>
+            <p class="text-xs text-stone-600 leading-relaxed">Tính chính xác kinh độ Mặt Trời đến từng phút để xác định
+              thời điểm giao Lập Xuân và 12 Tiết Khí, đảm bảo lập đúng Trụ Năm và Trụ Tháng.</p>
           </div>
           <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-xs hover:border-amber-300 transition">
-            <div class="w-10 h-10 rounded-xl bg-amber-50 text-[#B8860B] flex items-center justify-center font-serif font-bold text-lg mb-3">Ⅱ</div>
+            <div
+              class="w-10 h-10 rounded-xl bg-amber-50 text-[#B8860B] flex items-center justify-center font-serif font-bold text-lg mb-3">
+              Ⅱ</div>
             <h4 class="font-bold text-stone-900 text-sm mb-1.5">Định Lượng Ngũ Hành &amp; Tàng Can</h4>
-            <p class="text-xs text-stone-600 leading-relaxed">Không đếm cơ học số chữ mà định lượng theo trạng thái Nguyệt Lệnh (Vượng–Tướng–Hưu–Tù–Tử), Bản khí/Trung khí/Dư khí và Hợp Cục.</p>
+            <p class="text-xs text-stone-600 leading-relaxed">Không đếm cơ học số chữ mà định lượng theo trạng thái
+              Nguyệt Lệnh (Vượng–Tướng–Hưu–Tù–Tử), Bản khí/Trung khí/Dư khí và Hợp Cục.</p>
           </div>
           <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-xs hover:border-amber-300 transition">
-            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center font-serif font-bold text-lg mb-3">Ⅲ</div>
+            <div
+              class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center font-serif font-bold text-lg mb-3">
+              Ⅲ</div>
             <h4 class="font-bold text-stone-900 text-sm mb-1.5">Dụng Thần Đa Tầng</h4>
-            <p class="text-xs text-stone-600 leading-relaxed">Phối hợp 3 lớp Phù Ức – Điều Hầu – Thông Quan, kiểm tra Tòng Cách nghiêm ngặt để phân định rõ Dụng Thần, Hỷ Thần, Nhàn Thần và Kỵ Thần.</p>
+            <p class="text-xs text-stone-600 leading-relaxed">Phối hợp 3 lớp Phù Ức – Điều Hầu – Thông Quan, kiểm tra
+              Tòng Cách nghiêm ngặt để phân định rõ Dụng Thần, Hỷ Thần, Nhàn Thần và Kỵ Thần.</p>
           </div>
           <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-xs hover:border-amber-300 transition">
-            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-900 flex items-center justify-center font-serif font-bold text-lg mb-3">Ⅳ</div>
+            <div
+              class="w-10 h-10 rounded-xl bg-blue-50 text-blue-900 flex items-center justify-center font-serif font-bold text-lg mb-3">
+              Ⅳ</div>
             <h4 class="font-bold text-stone-900 text-sm mb-1.5">Soi Hạn Đại Vận &amp; Lưu Niên</h4>
-            <p class="text-xs text-stone-600 leading-relaxed">Tương tác trực tiếp trên Mệnh Bàn: chấm điểm cát hung từng chu kỳ 10 năm và từng năm Lưu Niên theo Hợp Hóa, Hình, Xung, Phá, Hại.</p>
+            <p class="text-xs text-stone-600 leading-relaxed">Tương tác trực tiếp trên Mệnh Bàn: chấm điểm cát hung từng
+              chu kỳ 10 năm và từng năm Lưu Niên theo Hợp Hóa, Hình, Xung, Phá, Hại.</p>
           </div>
         </div>
       </section>
@@ -357,22 +473,26 @@
           <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-stone-200/80">
             <span class="text-xs font-extrabold text-[#8B1E24] uppercase tracking-wider">Bước 01</span>
             <h4 class="font-bold text-stone-900 text-sm mt-1">Đắc Lệnh · Đắc Địa · Đắc Thế</h4>
-            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">Đánh giá Nhật Chủ có được Nguyệt Lệnh nâng đỡ, có căn khí vững ở Địa Chi và có Ấn/Tỷ trợ lực hay không.</p>
+            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">Đánh giá Nhật Chủ có được Nguyệt Lệnh nâng đỡ, có
+              căn khí vững ở Địa Chi và có Ấn/Tỷ trợ lực hay không.</p>
           </div>
           <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-stone-200/80">
             <span class="text-xs font-extrabold text-[#8B1E24] uppercase tracking-wider">Bước 02</span>
             <h4 class="font-bold text-stone-900 text-sm mt-1">Kiểm Tra Căn Khí &amp; Tòng Cách</h4>
-            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">Phân biệt rạch ròi Chính Cách với Tòng Cách. Nhật Chủ có bản khí Lộc/Đế Vượng hoặc tọa Ấn tuyệt đối không Tòng Nhược.</p>
+            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">Phân biệt rạch ròi Chính Cách với Tòng Cách. Nhật
+              Chủ có bản khí Lộc/Đế Vượng hoặc tọa Ấn tuyệt đối không Tòng Nhược.</p>
           </div>
           <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-stone-200/80">
             <span class="text-xs font-extrabold text-[#8B1E24] uppercase tracking-wider">Bước 03</span>
             <h4 class="font-bold text-stone-900 text-sm mt-1">Xác Định Dụng – Hỷ – Kỵ Thần</h4>
-            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">Tìm điểm cân bằng tối ưu cho mệnh cục theo Phù Ức, Điều Hầu (Hàn/Táo) và Thông Quan hóa giải xung khắc.</p>
+            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">Tìm điểm cân bằng tối ưu cho mệnh cục theo Phù Ức,
+              Điều Hầu (Hàn/Táo) và Thông Quan hóa giải xung khắc.</p>
           </div>
           <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-stone-200/80">
             <span class="text-xs font-extrabold text-[#8B1E24] uppercase tracking-wider">Bước 04</span>
             <h4 class="font-bold text-stone-900 text-sm mt-1">Tác Động Đại Vận &amp; Lưu Niên</h4>
-            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">Kết hợp Nguyên Cục (tĩnh) với Đại Vận và Lưu Niên (động) để dự báo thời điểm thịnh suy của sự nghiệp, tài lộc, hôn nhân.</p>
+            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">Kết hợp Nguyên Cục (tĩnh) với Đại Vận và Lưu Niên
+              (động) để dự báo thời điểm thịnh suy của sự nghiệp, tài lộc, hôn nhân.</p>
           </div>
         </div>
       </section>
@@ -384,45 +504,61 @@
           Tra Cứu Nhanh Ngũ Hành &amp; Khí Tượng 10 Thiên Can
         </h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          <div class="bg-white p-4 rounded-2xl border-t-4 border-t-[#15803D] border border-stone-200 shadow-xs space-y-2">
+          <div
+            class="bg-white p-4 rounded-2xl border-t-4 border-t-[#15803D] border border-stone-200 shadow-xs space-y-2">
             <div class="flex items-center justify-between">
               <strong class="text-base el-moc">MỘC (木)</strong>
-              <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 font-semibold">Phương Đông</span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 font-semibold">Phương
+                Đông</span>
             </div>
-            <p class="text-xs text-stone-600"><strong>Giáp:</strong> Đại thụ ngay thẳng.<br/><strong>Ất:</strong> Hoa cỏ mềm mại, linh hoạt.</p>
-            <p class="text-[11px] text-stone-500 border-t border-stone-100 pt-1.5">Tạng phủ: Gan, mật, gân cốt · Màu: Xanh lá.</p>
+            <p class="text-xs text-stone-600"><strong>Giáp:</strong> Đại thụ ngay thẳng.<br /><strong>Ất:</strong> Hoa
+              cỏ mềm mại, linh hoạt.</p>
+            <p class="text-[11px] text-stone-500 border-t border-stone-100 pt-1.5">Tạng phủ: Gan, mật, gân cốt · Màu:
+              Xanh lá.</p>
           </div>
-          <div class="bg-white p-4 rounded-2xl border-t-4 border-t-[#DC2626] border border-stone-200 shadow-xs space-y-2">
+          <div
+            class="bg-white p-4 rounded-2xl border-t-4 border-t-[#DC2626] border border-stone-200 shadow-xs space-y-2">
             <div class="flex items-center justify-between">
               <strong class="text-base el-hoa">HỎA (火)</strong>
               <span class="text-[11px] px-2 py-0.5 rounded bg-red-50 text-red-800 font-semibold">Phương Nam</span>
             </div>
-            <p class="text-xs text-stone-600"><strong>Bính:</strong> Ánh dương rực rỡ.<br/><strong>Đinh:</strong> Ngọn nến sâu sắc, bền bỉ.</p>
-            <p class="text-[11px] text-stone-500 border-t border-stone-100 pt-1.5">Tạng phủ: Tim, mạch máu, mắt · Màu: Đỏ, cam.</p>
+            <p class="text-xs text-stone-600"><strong>Bính:</strong> Ánh dương rực rỡ.<br /><strong>Đinh:</strong> Ngọn
+              nến sâu sắc, bền bỉ.</p>
+            <p class="text-[11px] text-stone-500 border-t border-stone-100 pt-1.5">Tạng phủ: Tim, mạch máu, mắt · Màu:
+              Đỏ, cam.</p>
           </div>
-          <div class="bg-white p-4 rounded-2xl border-t-4 border-t-[#C27803] border border-stone-200 shadow-xs space-y-2">
+          <div
+            class="bg-white p-4 rounded-2xl border-t-4 border-t-[#C27803] border border-stone-200 shadow-xs space-y-2">
             <div class="flex items-center justify-between">
               <strong class="text-base el-tho">THỔ (土)</strong>
               <span class="text-[11px] px-2 py-0.5 rounded bg-amber-50 text-amber-800 font-semibold">Trung Tâm</span>
             </div>
-            <p class="text-xs text-stone-600"><strong>Mậu:</strong> Núi non vững chãi.<br/><strong>Kỷ:</strong> Đất ruộng bao dung, thực tế.</p>
-            <p class="text-[11px] text-stone-500 border-t border-stone-100 pt-1.5">Tạng phủ: Dạ dày, tỳ vị · Màu: Vàng, nâu.</p>
+            <p class="text-xs text-stone-600"><strong>Mậu:</strong> Núi non vững chãi.<br /><strong>Kỷ:</strong> Đất
+              ruộng bao dung, thực tế.</p>
+            <p class="text-[11px] text-stone-500 border-t border-stone-100 pt-1.5">Tạng phủ: Dạ dày, tỳ vị · Màu: Vàng,
+              nâu.</p>
           </div>
-          <div class="bg-white p-4 rounded-2xl border-t-4 border-t-[#64748B] border border-stone-200 shadow-xs space-y-2">
+          <div
+            class="bg-white p-4 rounded-2xl border-t-4 border-t-[#64748B] border border-stone-200 shadow-xs space-y-2">
             <div class="flex items-center justify-between">
               <strong class="text-base el-kim">KIM (金)</strong>
               <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold">Phương Tây</span>
             </div>
-            <p class="text-xs text-stone-600"><strong>Canh:</strong> Gươm báu quyết đoán.<br/><strong>Tân:</strong> Ngọc quý thanh lịch, tinh tế.</p>
-            <p class="text-[11px] text-stone-500 border-t border-stone-100 pt-1.5">Tạng phủ: Phổi, hô hấp, xương · Màu: Trắng, bạc.</p>
+            <p class="text-xs text-stone-600"><strong>Canh:</strong> Gươm báu quyết đoán.<br /><strong>Tân:</strong>
+              Ngọc quý thanh lịch, tinh tế.</p>
+            <p class="text-[11px] text-stone-500 border-t border-stone-100 pt-1.5">Tạng phủ: Phổi, hô hấp, xương · Màu:
+              Trắng, bạc.</p>
           </div>
-          <div class="bg-white p-4 rounded-2xl border-t-4 border-t-[#1E3A8A] border border-stone-200 shadow-xs space-y-2">
+          <div
+            class="bg-white p-4 rounded-2xl border-t-4 border-t-[#1E3A8A] border border-stone-200 shadow-xs space-y-2">
             <div class="flex items-center justify-between">
               <strong class="text-base el-thuy">THỦY (水)</strong>
               <span class="text-[11px] px-2 py-0.5 rounded bg-blue-50 text-blue-900 font-semibold">Phương Bắc</span>
             </div>
-            <p class="text-xs text-stone-600"><strong>Nhâm:</strong> Biển lớn phóng khoáng.<br/><strong>Quý:</strong> Mưa xuân tinh tường, dịu nhẹ.</p>
-            <p class="text-[11px] text-stone-500 border-t border-stone-100 pt-1.5">Tạng phủ: Thận, nội tiết · Màu: Xanh dương, đen.</p>
+            <p class="text-xs text-stone-600"><strong>Nhâm:</strong> Biển lớn phóng khoáng.<br /><strong>Quý:</strong>
+              Mưa xuân tinh tường, dịu nhẹ.</p>
+            <p class="text-[11px] text-stone-500 border-t border-stone-100 pt-1.5">Tạng phủ: Thận, nội tiết · Màu: Xanh
+              dương, đen.</p>
           </div>
         </div>
       </section>
@@ -435,39 +571,50 @@
         </h3>
         <div class="divide-y divide-stone-100 space-y-1">
           <details class="group py-3" open>
-            <summary class="flex items-center justify-between font-semibold text-sm text-stone-900 cursor-pointer list-none">
+            <summary
+              class="flex items-center justify-between font-semibold text-sm text-stone-900 cursor-pointer list-none">
               <span>1. Vì sao Bát Tự đổi năm tại Tiết Lập Xuân chứ không phải mùng 1 Tết Âm lịch?</span>
               <span class="text-stone-400 group-open:rotate-180 transition">▼</span>
             </summary>
             <p class="text-xs sm:text-sm text-stone-600 mt-2 leading-relaxed">
-              Bát Tự là hệ thống lịch Tiết Khí dựa trên chu kỳ vận hành thực tế của Mặt Trời (Dương lịch thiên văn). Thời điểm Mặt Trời đạt kinh độ 315° (khoảng ngày 3–5/2 Dương lịch) là Tiết Lập Xuân — lúc khí trời chính thức chuyển sang năm mới.
+              Bát Tự là hệ thống lịch Tiết Khí dựa trên chu kỳ vận hành thực tế của Mặt Trời (Dương lịch thiên văn).
+              Thời điểm Mặt Trời đạt kinh độ 315° (khoảng ngày 3–5/2 Dương lịch) là Tiết Lập Xuân — lúc khí trời chính
+              thức chuyển sang năm mới.
             </p>
           </details>
           <details class="group py-3">
-            <summary class="flex items-center justify-between font-semibold text-sm text-stone-900 cursor-pointer list-none">
+            <summary
+              class="flex items-center justify-between font-semibold text-sm text-stone-900 cursor-pointer list-none">
               <span>2. Giờ Tý sớm (00h–01h) và Giờ Tý muộn (23h–24h) khác nhau thế nào?</span>
               <span class="text-stone-400 group-open:rotate-180 transition">▼</span>
             </summary>
             <p class="text-xs sm:text-sm text-stone-600 mt-2 leading-relaxed">
-              Trong Tứ Trụ hiện đại, 23h00 bắt đầu giao giờ Tý của ngày mới nên đa số trường phái tính Trụ Ngày sang ngày hôm sau. Ứng dụng cung cấp tùy chọn bật/tắt để bạn linh hoạt đối chiếu theo trường phái mong muốn.
+              Trong Tứ Trụ hiện đại, 23h00 bắt đầu giao giờ Tý của ngày mới nên đa số trường phái tính Trụ Ngày sang
+              ngày hôm sau. Ứng dụng cung cấp tùy chọn bật/tắt để bạn linh hoạt đối chiếu theo trường phái mong muốn.
             </p>
           </details>
           <details class="group py-3">
-            <summary class="flex items-center justify-between font-semibold text-sm text-stone-900 cursor-pointer list-none">
+            <summary
+              class="flex items-center justify-between font-semibold text-sm text-stone-900 cursor-pointer list-none">
               <span>3. Dụng Thần là gì và vì sao lại quan trọng nhất trong Bát Tự?</span>
               <span class="text-stone-400 group-open:rotate-180 transition">▼</span>
             </summary>
             <p class="text-xs sm:text-sm text-stone-600 mt-2 leading-relaxed">
-              Dụng Thần là Ngũ Hành đóng vai trò "vị thuốc" cốt lõi giúp cân bằng khí cục (Phù Ức), điều hòa hàn táo (Điều Hầu) hoặc hóa giải xung khắc (Thông Quan). Xác định đúng Dụng Thần mới luận đúng cát hung của Đại Vận và Lưu Niên.
+              Dụng Thần là Ngũ Hành đóng vai trò "vị thuốc" cốt lõi giúp cân bằng khí cục (Phù Ức), điều hòa hàn táo
+              (Điều Hầu) hoặc hóa giải xung khắc (Thông Quan). Xác định đúng Dụng Thần mới luận đúng cát hung của Đại
+              Vận và Lưu Niên.
             </p>
           </details>
           <details class="group py-3">
-            <summary class="flex items-center justify-between font-semibold text-sm text-stone-900 cursor-pointer list-none">
+            <summary
+              class="flex items-center justify-between font-semibold text-sm text-stone-900 cursor-pointer list-none">
               <span>4. Tại sao không nên chỉ đếm số lượng Ngũ Hành rồi kết luận thiếu gì bổ nấy?</span>
               <span class="text-stone-400 group-open:rotate-180 transition">▼</span>
             </summary>
             <p class="text-xs sm:text-sm text-stone-600 mt-2 leading-relaxed">
-              Một hành đứng ở Nguyệt Lệnh (mùa sinh) có sức mạnh gấp nhiều lần hành đứng ở Trụ Năm/Giờ. Hơn nữa, nếu hành bị thiếu lại là Kỵ Thần của Nhật Chủ thì bổ sung vào ngược lại sẽ gây bất lợi. Do đó bắt buộc phải xét Vượng Suy Nhật Chủ và Dụng Thần.
+              Một hành đứng ở Nguyệt Lệnh (mùa sinh) có sức mạnh gấp nhiều lần hành đứng ở Trụ Năm/Giờ. Hơn nữa, nếu
+              hành bị thiếu lại là Kỵ Thần của Nhật Chủ thì bổ sung vào ngược lại sẽ gây bất lợi. Do đó bắt buộc phải
+              xét Vượng Suy Nhật Chủ và Dụng Thần.
             </p>
           </details>
         </div>
@@ -484,11 +631,14 @@
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3 no-print">
           <div class="text-xs text-stone-600 flex items-center gap-1.5">
             <span class="inline-block w-2 h-2 rounded-full bg-amber-500"></span>
-            <span>Nhấn trực tiếp vào bất kỳ ô <strong>Đại Vận</strong> hoặc <strong>Lưu Niên</strong> trên Mệnh Bàn để soi cát hung năm đó.</span>
+            <span>Nhấn trực tiếp vào bất kỳ ô <strong>Đại Vận</strong> hoặc <strong>Lưu Niên</strong> trên Mệnh Bàn để
+              soi cát hung năm đó.</span>
           </div>
-          <button type="button" onclick="exportMenhBanPNG()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-[#8B1E24] bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl transition cursor-pointer">
+          <button type="button" onclick="exportMenhBanPNG()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-[#8B1E24] bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl transition cursor-pointer">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
             </svg>
             <span>Tải Ảnh Mệnh Bàn (PNG HD)</span>
           </button>
@@ -502,27 +652,29 @@
                 <!-- Watermark Hoa Sen mờ -->
                 <div class="menh-ban-watermark">
                   <svg width="430" height="430" viewBox="0 0 200 200" fill="none">
-                    <circle cx="100" cy="100" r="88" stroke="#8B1E24" stroke-width="1.5"/>
-                    <path d="M100 25C80 55 75 90 100 130C125 90 120 55 100 25Z" fill="#8B1E24"/>
-                    <path d="M100 130C60 110 40 80 40 50C68 65 88 92 100 130Z" fill="#8B1E24"/>
-                    <path d="M100 130C140 110 160 80 160 50C132 65 112 92 100 130Z" fill="#8B1E24"/>
-                    <path d="M100 136C54 136 28 115 20 88C48 96 76 112 100 136Z" fill="#8B1E24"/>
-                    <path d="M100 136C146 136 172 115 180 88C152 96 124 112 100 136Z" fill="#8B1E24"/>
+                    <circle cx="100" cy="100" r="88" stroke="#8B1E24" stroke-width="1.5" />
+                    <path d="M100 25C80 55 75 90 100 130C125 90 120 55 100 25Z" fill="#8B1E24" />
+                    <path d="M100 130C60 110 40 80 40 50C68 65 88 92 100 130Z" fill="#8B1E24" />
+                    <path d="M100 130C140 110 160 80 160 50C132 65 112 92 100 130Z" fill="#8B1E24" />
+                    <path d="M100 136C54 136 28 115 20 88C48 96 76 112 100 136Z" fill="#8B1E24" />
+                    <path d="M100 136C146 136 172 115 180 88C152 96 124 112 100 136Z" fill="#8B1E24" />
                   </svg>
                 </div>
 
                 <div class="menh-ban-content">
                   <!-- HEADER MỆNH BÀN -->
-                  <div class="grid grid-cols-12 items-center px-5 py-3.5 border-b border-slate-300 bg-gradient-to-r from-[#FAF7F2]/80 via-white to-[#FAF7F2]/60">
+                  <div
+                    class="grid grid-cols-12 items-center px-5 py-3.5 border-b border-slate-300 bg-gradient-to-r from-[#FAF7F2]/80 via-white to-[#FAF7F2]/60">
                     <!-- Trái: Hoa Sen 5 cánh chuẩn bản cũ + Tiêu đề -->
                     <div class="col-span-7 flex items-center gap-3.5">
-                      <div class="w-14 h-14 rounded-full bg-gradient-to-br from-[#8B1E24] to-[#581116] flex items-center justify-center shrink-0 shadow-sm border-2 border-amber-400/50">
+                      <div
+                        class="w-14 h-14 rounded-full bg-gradient-to-br from-[#8B1E24] to-[#581116] flex items-center justify-center shrink-0 shadow-sm border-2 border-amber-400/50">
                         <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none">
-                          <path d="M32 10C26 20 24 30 32 42C40 30 38 20 32 10Z" fill="#FFF1F2"/>
-                          <path d="M32 42C20 36 14 26 14 18C22 22 28 30 32 42Z" fill="#FBCFE8"/>
-                          <path d="M32 42C44 36 50 26 50 18C42 22 36 30 32 42Z" fill="#FBCFE8"/>
-                          <path d="M32 44C18 44 10 38 8 30C16 32 24 37 32 44Z" fill="#FDE047" fill-opacity="0.9"/>
-                          <path d="M32 44C46 44 54 38 56 30C48 32 40 37 32 44Z" fill="#FDE047" fill-opacity="0.9"/>
+                          <path d="M32 10C26 20 24 30 32 42C40 30 38 20 32 10Z" fill="#FFF1F2" />
+                          <path d="M32 42C20 36 14 26 14 18C22 22 28 30 32 42Z" fill="#FBCFE8" />
+                          <path d="M32 42C44 36 50 26 50 18C42 22 36 30 32 42Z" fill="#FBCFE8" />
+                          <path d="M32 44C18 44 10 38 8 30C16 32 24 37 32 44Z" fill="#FDE047" fill-opacity="0.9" />
+                          <path d="M32 44C46 44 54 38 56 30C48 32 40 37 32 44Z" fill="#FDE047" fill-opacity="0.9" />
                         </svg>
                       </div>
                       <div>
@@ -582,11 +734,16 @@
             <div class="flex items-center justify-between pt-2.5 px-1 text-[11px] text-stone-600">
               <div>Lá số lập theo Tiết Khí Thiên Văn (Jean Meeus) &amp; Âm Lịch Việt Nam</div>
               <div class="flex items-center gap-3 font-semibold">
-                <span class="flex items-center gap-1"><span class="inline-block w-3.5 h-2.5 rounded-xs bg-[#64748B]"></span>Kim</span>
-                <span class="flex items-center gap-1"><span class="inline-block w-3.5 h-2.5 rounded-xs bg-[#15803D]"></span>Mộc</span>
-                <span class="flex items-center gap-1"><span class="inline-block w-3.5 h-2.5 rounded-xs bg-[#1E3A8A]"></span>Thủy</span>
-                <span class="flex items-center gap-1"><span class="inline-block w-3.5 h-2.5 rounded-xs bg-[#DC2626]"></span>Hỏa</span>
-                <span class="flex items-center gap-1"><span class="inline-block w-3.5 h-2.5 rounded-xs bg-[#C27803]"></span>Thổ</span>
+                <span class="flex items-center gap-1"><span
+                    class="inline-block w-3.5 h-2.5 rounded-xs bg-[#64748B]"></span>Kim</span>
+                <span class="flex items-center gap-1"><span
+                    class="inline-block w-3.5 h-2.5 rounded-xs bg-[#15803D]"></span>Mộc</span>
+                <span class="flex items-center gap-1"><span
+                    class="inline-block w-3.5 h-2.5 rounded-xs bg-[#1E3A8A]"></span>Thủy</span>
+                <span class="flex items-center gap-1"><span
+                    class="inline-block w-3.5 h-2.5 rounded-xs bg-[#DC2626]"></span>Hỏa</span>
+                <span class="flex items-center gap-1"><span
+                    class="inline-block w-3.5 h-2.5 rounded-xs bg-[#C27803]"></span>Thổ</span>
               </div>
             </div>
           </div>
@@ -596,19 +753,22 @@
       <!-- 3.2. ĐỘ VƯỢNG SUY NGŨ HÀNH & VƯỢNG SUY NHẬT CHỦ - 5 CẤP BẬC DỤNG THẦN -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Cột trái: Ngũ Hành -->
-        <section class="lg:col-span-6 bg-white rounded-3xl border border-stone-200 shadow-sm p-5 sm:p-6 flex flex-col justify-between print-break-avoid">
+        <section
+          class="lg:col-span-6 bg-white rounded-3xl border border-stone-200 shadow-sm p-5 sm:p-6 flex flex-col justify-between print-break-avoid">
           <div>
             <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-stone-100">
               <h2 class="font-serif text-lg font-bold text-stone-900 flex items-center gap-2">
                 <span class="w-1.5 h-5 bg-[#B8860B] rounded-full inline-block"></span>
                 Độ Vượng Suy Ngũ Hành
               </h2>
-              <span class="text-[11px] text-stone-500 bg-stone-100 px-2.5 py-1 rounded-lg">Nguyệt Lệnh · Tàng Can · Hợp Cục</span>
+              <span class="text-[11px] text-stone-500 bg-stone-100 px-2.5 py-1 rounded-lg">Nguyệt Lệnh · Tàng Can · Hợp
+                Cục</span>
             </div>
 
             <div id="elementsBars" class="space-y-3.5 mb-5"></div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center bg-[#FAF7F2] rounded-2xl p-4 border border-stone-200/70">
+            <div
+              class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center bg-[#FAF7F2] rounded-2xl p-4 border border-stone-200/70">
               <div class="sm:col-span-5 flex justify-center">
                 <div id="elementsDonut" class="w-36 h-36"></div>
               </div>
@@ -618,7 +778,8 @@
         </section>
 
         <!-- Cột phải: Vượng Suy Nhật Chủ & 5 Cấp Bậc Dụng Thần -->
-        <section class="lg:col-span-6 bg-white rounded-3xl border border-stone-200 shadow-sm p-5 sm:p-6 flex flex-col justify-between print-break-avoid">
+        <section
+          class="lg:col-span-6 bg-white rounded-3xl border border-stone-200 shadow-sm p-5 sm:p-6 flex flex-col justify-between print-break-avoid">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-stone-100">
               <h2 class="font-serif text-lg font-bold text-stone-900 flex items-center gap-2">
@@ -676,17 +837,22 @@
           <h2 id="ccTitle" class="font-serif text-xl sm:text-2xl font-extrabold text-stone-900 leading-tight"></h2>
           <p id="ccSubtitle" class="text-xs sm:text-sm text-stone-600 mt-1 mb-4"></p>
 
-          <div class="text-[11px] font-bold uppercase tracking-widest text-[#8B1E24] mb-2.5">Ý NGHĨA THẬP THẦN TRONG LÁ SỐ</div>
-          <ul id="ccTenGodsList" class="space-y-2 text-xs sm:text-[13px] text-stone-700 leading-relaxed list-disc pl-4"></ul>
+          <div class="text-[11px] font-bold uppercase tracking-widest text-[#8B1E24] mb-2.5">Ý NGHĨA THẬP THẦN TRONG LÁ
+            SỐ</div>
+          <ul id="ccTenGodsList" class="space-y-2 text-xs sm:text-[13px] text-stone-700 leading-relaxed list-disc pl-4">
+          </ul>
         </section>
 
         <!-- Cột phải: Hợp · Xung · Hình · Phá · Hại Trong Mệnh -->
-        <section class="lg:col-span-6 bg-white rounded-3xl border border-[#8B1E24]/30 shadow-sm p-5 sm:p-6 flex flex-col justify-between">
+        <section
+          class="lg:col-span-6 bg-white rounded-3xl border border-[#8B1E24]/30 shadow-sm p-5 sm:p-6 flex flex-col justify-between">
           <div>
-            <div class="text-[11px] font-bold uppercase tracking-widest text-[#8B1E24] mb-3">HỢP · XUNG · HÌNH · PHÁ · HẠI</div>
+            <div class="text-[11px] font-bold uppercase tracking-widest text-[#8B1E24] mb-3">HỢP · XUNG · HÌNH · PHÁ ·
+              HẠI</div>
             <div id="natalRelationsList" class="space-y-2.5"></div>
           </div>
-          <div id="natalKongWangNote" class="mt-4 pt-3 border-t border-stone-100 text-xs sm:text-[13px] text-stone-600"></div>
+          <div id="natalKongWangNote" class="mt-4 pt-3 border-t border-stone-100 text-xs sm:text-[13px] text-stone-600">
+          </div>
         </section>
       </div>
 
@@ -697,7 +863,8 @@
             <span class="w-1.5 h-5 bg-[#B8860B] rounded-full inline-block"></span>
             Phân Tích Đại Vận &amp; Lưu Niên Chuyên Sâu
           </h2>
-          <span class="text-xs text-stone-500">Soi đầy đủ Hợp Hóa · Tam Hợp · Hình · Xung · Phá · Hại · Phục/Phản Ngâm</span>
+          <span class="text-xs text-stone-500">Soi đầy đủ Hợp Hóa · Tam Hợp · Hình · Xung · Phá · Hại · Phục/Phản
+            Ngâm</span>
         </div>
         <div id="luckAnalysisContainer" class="space-y-4"></div>
       </section>
@@ -713,20 +880,30 @@
 
         <!-- 5 Tab Buttons -->
         <div class="flex flex-wrap gap-2 mb-5 border-b border-stone-200 pb-3 no-print" id="tabButtons">
-          <button type="button" data-tab="overview" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-[#8B1E24] text-white">1. Tổng Quan &amp; Khí Tượng</button>
-          <button type="button" data-tab="career"   class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-stone-100 text-stone-700 hover:bg-stone-200">2. Sự Nghiệp &amp; Tài Lộc</button>
-          <button type="button" data-tab="love"     class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-stone-100 text-stone-700 hover:bg-stone-200">3. Hôn Nhân &amp; Lục Thân</button>
-          <button type="button" data-tab="health"   class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-stone-100 text-stone-700 hover:bg-stone-200">4. Sức Khỏe &amp; Tạng Phủ</button>
-          <button type="button" data-tab="remedy"   class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-stone-100 text-stone-700 hover:bg-stone-200">5. Cải Vận Thực Tế</button>
+          <button type="button" data-tab="overview"
+            class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-[#8B1E24] text-white">1.
+            Tổng Quan &amp; Khí Tượng</button>
+          <button type="button" data-tab="career"
+            class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-stone-100 text-stone-700 hover:bg-stone-200">2.
+            Sự Nghiệp &amp; Tài Lộc</button>
+          <button type="button" data-tab="love"
+            class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-stone-100 text-stone-700 hover:bg-stone-200">3.
+            Hôn Nhân &amp; Lục Thân</button>
+          <button type="button" data-tab="health"
+            class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-stone-100 text-stone-700 hover:bg-stone-200">4.
+            Sức Khỏe &amp; Tạng Phủ</button>
+          <button type="button" data-tab="remedy"
+            class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-stone-100 text-stone-700 hover:bg-stone-200">5.
+            Cải Vận Thực Tế</button>
         </div>
 
         <!-- 5 Tab Panels -->
         <div id="tabContents" class="text-sm text-stone-700 leading-relaxed">
           <div id="tab-overview" class="tab-panel space-y-5"></div>
-          <div id="tab-career"   class="tab-panel hidden space-y-5"></div>
-          <div id="tab-love"     class="tab-panel hidden space-y-5"></div>
-          <div id="tab-health"   class="tab-panel hidden space-y-5"></div>
-          <div id="tab-remedy"   class="tab-panel hidden space-y-5"></div>
+          <div id="tab-career" class="tab-panel hidden space-y-5"></div>
+          <div id="tab-love" class="tab-panel hidden space-y-5"></div>
+          <div id="tab-health" class="tab-panel hidden space-y-5"></div>
+          <div id="tab-remedy" class="tab-panel hidden space-y-5"></div>
         </div>
       </section>
 
@@ -746,57 +923,57 @@
      * 1. HẰNG SỐ & DỮ LIỆU CHUẨN TỬ BÌNH
      *************************************************************************/
     const ELEMENTS = ['Mộc', 'Hỏa', 'Thổ', 'Kim', 'Thủy'];
-    const ELEM_IDX = { 'Mộc': 0, 'Hỏa': 1, 'Thổ': 2, 'Kim': 3, 'Thủy': 4 };
+    const ELEM_IDX = {'Mộc': 0, 'Hỏa': 1, 'Thổ': 2, 'Kim': 3, 'Thủy': 4};
 
     const ELEM_META = {
-      'Kim':  { hex: '#64748B', cls: 'el-kim',  bg: 'bg-slate-100',   border: 'border-slate-300',   bar: 'bg-[#64748B]', organ: 'Phổi, đường hô hấp, đại tràng, xương khớp, răng', dir: 'Tây, Tây Bắc', colors: 'Trắng, xám bạc, ánh kim', nums: '4, 9', material: 'Kim loại, đá thạch anh trắng, không gian tối giản gọn gàng', season: 'Mùa Thu (tháng 7–8 Âm lịch), giờ Thân–Dậu (15h–19h)' },
-      'Mộc':  { hex: '#15803D', cls: 'el-moc',  bg: 'bg-emerald-50',  border: 'border-emerald-200', bar: 'bg-[#15803D]', organ: 'Gan, mật, hệ thần kinh, gân cốt, thị lực', dir: 'Đông, Đông Nam', colors: 'Xanh lá cây, xanh ngọc, xanh rêu', nums: '3, 8', material: 'Gỗ tự nhiên, cây xanh, sách vở, vải cotton/linen', season: 'Mùa Xuân (tháng 1–2 Âm lịch), giờ Dần–Mão (03h–07h)' },
-      'Thủy': { hex: '#1E3A8A', cls: 'el-thuy', bg: 'bg-blue-50',     border: 'border-blue-200',    bar: 'bg-[#1E3A8A]', organ: 'Thận, bàng quang, nội tiết, hệ sinh sản, xương tủy', dir: 'Bắc', colors: 'Xanh dương đậm, đen, xanh than', nums: '1, 6', material: 'Nước, kính, hồ cá/tiểu cảnh nước, không gian thoáng mát', season: 'Mùa Đông (tháng 10–11 Âm lịch), giờ Hợi–Tý (21h–01h)' },
-      'Hỏa':  { hex: '#DC2626', cls: 'el-hoa',  bg: 'bg-red-50',      border: 'border-red-200',     bar: 'bg-[#DC2626]', organ: 'Tim, mạch máu, huyết áp, ruột non, mắt', dir: 'Nam', colors: 'Đỏ, cam, hồng, tím, đỏ rượu vang', nums: '2, 7', material: 'Ánh sáng ấm, nến thơm, đèn vàng, chất liệu len/da', season: 'Mùa Hạ (tháng 4–5 Âm lịch), giờ Tỵ–Ngọ (09h–13h)' },
-      'Thổ':  { hex: '#C27803', cls: 'el-tho',  bg: 'bg-amber-50',    border: 'border-amber-200',   bar: 'bg-[#C27803]', organ: 'Dạ dày, lá lách (Tỳ Vị), hệ tiêu hóa, da thịt', dir: 'Trung tâm, Đông Bắc, Tây Nam', colors: 'Vàng, nâu đất, be, cam đất', nums: '5, 0', material: 'Gốm sứ, đá tự nhiên, gạch mộc, không gian ấm cúng vững chãi', season: 'Cuối 4 mùa (tháng 3, 6, 9, 12 Âm lịch), giờ Thìn–Tuất–Sửu–Mùi' }
+      'Kim': {hex: '#64748B', cls: 'el-kim', bg: 'bg-slate-100', border: 'border-slate-300', bar: 'bg-[#64748B]', organ: 'Phổi, đường hô hấp, đại tràng, xương khớp, răng', dir: 'Tây, Tây Bắc', colors: 'Trắng, xám bạc, ánh kim', nums: '4, 9', material: 'Kim loại, đá thạch anh trắng, không gian tối giản gọn gàng', season: 'Mùa Thu (tháng 7–8 Âm lịch), giờ Thân–Dậu (15h–19h)'},
+      'Mộc': {hex: '#15803D', cls: 'el-moc', bg: 'bg-emerald-50', border: 'border-emerald-200', bar: 'bg-[#15803D]', organ: 'Gan, mật, hệ thần kinh, gân cốt, thị lực', dir: 'Đông, Đông Nam', colors: 'Xanh lá cây, xanh ngọc, xanh rêu', nums: '3, 8', material: 'Gỗ tự nhiên, cây xanh, sách vở, vải cotton/linen', season: 'Mùa Xuân (tháng 1–2 Âm lịch), giờ Dần–Mão (03h–07h)'},
+      'Thủy': {hex: '#1E3A8A', cls: 'el-thuy', bg: 'bg-blue-50', border: 'border-blue-200', bar: 'bg-[#1E3A8A]', organ: 'Thận, bàng quang, nội tiết, hệ sinh sản, xương tủy', dir: 'Bắc', colors: 'Xanh dương đậm, đen, xanh than', nums: '1, 6', material: 'Nước, kính, hồ cá/tiểu cảnh nước, không gian thoáng mát', season: 'Mùa Đông (tháng 10–11 Âm lịch), giờ Hợi–Tý (21h–01h)'},
+      'Hỏa': {hex: '#DC2626', cls: 'el-hoa', bg: 'bg-red-50', border: 'border-red-200', bar: 'bg-[#DC2626]', organ: 'Tim, mạch máu, huyết áp, ruột non, mắt', dir: 'Nam', colors: 'Đỏ, cam, hồng, tím, đỏ rượu vang', nums: '2, 7', material: 'Ánh sáng ấm, nến thơm, đèn vàng, chất liệu len/da', season: 'Mùa Hạ (tháng 4–5 Âm lịch), giờ Tỵ–Ngọ (09h–13h)'},
+      'Thổ': {hex: '#C27803', cls: 'el-tho', bg: 'bg-amber-50', border: 'border-amber-200', bar: 'bg-[#C27803]', organ: 'Dạ dày, lá lách (Tỳ Vị), hệ tiêu hóa, da thịt', dir: 'Trung tâm, Đông Bắc, Tây Nam', colors: 'Vàng, nâu đất, be, cam đất', nums: '5, 0', material: 'Gốm sứ, đá tự nhiên, gạch mộc, không gian ấm cúng vững chãi', season: 'Cuối 4 mùa (tháng 3, 6, 9, 12 Âm lịch), giờ Thìn–Tuất–Sửu–Mùi'}
     };
 
     const STEMS = [
-      { name: 'Giáp', elem: 'Mộc',  yy: 1 },
-      { name: 'Ất',   elem: 'Mộc',  yy: 0 },
-      { name: 'Bính', elem: 'Hỏa',  yy: 1 },
-      { name: 'Đinh', elem: 'Hỏa',  yy: 0 },
-      { name: 'Mậu',  elem: 'Thổ',  yy: 1 },
-      { name: 'Kỷ',   elem: 'Thổ',  yy: 0 },
-      { name: 'Canh', elem: 'Kim',  yy: 1 },
-      { name: 'Tân',  elem: 'Kim',  yy: 0 },
-      { name: 'Nhâm', elem: 'Thủy', yy: 1 },
-      { name: 'Quý',  elem: 'Thủy', yy: 0 }
+      {name: 'Giáp', elem: 'Mộc', yy: 1},
+      {name: 'Ất', elem: 'Mộc', yy: 0},
+      {name: 'Bính', elem: 'Hỏa', yy: 1},
+      {name: 'Đinh', elem: 'Hỏa', yy: 0},
+      {name: 'Mậu', elem: 'Thổ', yy: 1},
+      {name: 'Kỷ', elem: 'Thổ', yy: 0},
+      {name: 'Canh', elem: 'Kim', yy: 1},
+      {name: 'Tân', elem: 'Kim', yy: 0},
+      {name: 'Nhâm', elem: 'Thủy', yy: 1},
+      {name: 'Quý', elem: 'Thủy', yy: 0}
     ];
 
     const BRANCHES = [
-      { name: 'Tý',   elem: 'Thủy', hidden: [{ s: 9, r: 1.0, main: true }] },
-      { name: 'Sửu',  elem: 'Thổ',  hidden: [{ s: 9, r: 0.25, main: false }, { s: 7, r: 0.15, main: false }, { s: 5, r: 0.60, main: true }] },
-      { name: 'Dần',  elem: 'Mộc',  hidden: [{ s: 4, r: 0.15, main: false }, { s: 2, r: 0.25, main: false }, { s: 0, r: 0.60, main: true }] },
-      { name: 'Mão',  elem: 'Mộc',  hidden: [{ s: 1, r: 1.0, main: true }] },
-      { name: 'Thìn', elem: 'Thổ',  hidden: [{ s: 1, r: 0.25, main: false }, { s: 9, r: 0.15, main: false }, { s: 4, r: 0.60, main: true }] },
-      { name: 'Tỵ',   elem: 'Hỏa',  hidden: [{ s: 4, r: 0.15, main: false }, { s: 6, r: 0.25, main: false }, { s: 2, r: 0.60, main: true }] },
-      { name: 'Ngọ',  elem: 'Hỏa',  hidden: [{ s: 3, r: 0.70, main: true },  { s: 5, r: 0.30, main: false }] },
-      { name: 'Mùi',  elem: 'Thổ',  hidden: [{ s: 3, r: 0.25, main: false }, { s: 1, r: 0.15, main: false }, { s: 5, r: 0.60, main: true }] },
-      { name: 'Thân', elem: 'Kim',  hidden: [{ s: 4, r: 0.15, main: false }, { s: 8, r: 0.25, main: false }, { s: 6, r: 0.60, main: true }] },
-      { name: 'Dậu',  elem: 'Kim',  hidden: [{ s: 7, r: 1.0, main: true }] },
-      { name: 'Tuất', elem: 'Thổ',  hidden: [{ s: 7, r: 0.25, main: false }, { s: 3, r: 0.15, main: false }, { s: 4, r: 0.60, main: true }] },
-      { name: 'Hợi',  elem: 'Thủy', hidden: [{ s: 0, r: 0.30, main: false }, { s: 8, r: 0.70, main: true }] }
+      {name: 'Tý', elem: 'Thủy', hidden: [{s: 9, r: 1.0, main: true}]},
+      {name: 'Sửu', elem: 'Thổ', hidden: [{s: 9, r: 0.25, main: false}, {s: 7, r: 0.15, main: false}, {s: 5, r: 0.60, main: true}]},
+      {name: 'Dần', elem: 'Mộc', hidden: [{s: 4, r: 0.15, main: false}, {s: 2, r: 0.25, main: false}, {s: 0, r: 0.60, main: true}]},
+      {name: 'Mão', elem: 'Mộc', hidden: [{s: 1, r: 1.0, main: true}]},
+      {name: 'Thìn', elem: 'Thổ', hidden: [{s: 1, r: 0.25, main: false}, {s: 9, r: 0.15, main: false}, {s: 4, r: 0.60, main: true}]},
+      {name: 'Tỵ', elem: 'Hỏa', hidden: [{s: 4, r: 0.15, main: false}, {s: 6, r: 0.25, main: false}, {s: 2, r: 0.60, main: true}]},
+      {name: 'Ngọ', elem: 'Hỏa', hidden: [{s: 3, r: 0.70, main: true}, {s: 5, r: 0.30, main: false}]},
+      {name: 'Mùi', elem: 'Thổ', hidden: [{s: 3, r: 0.25, main: false}, {s: 1, r: 0.15, main: false}, {s: 5, r: 0.60, main: true}]},
+      {name: 'Thân', elem: 'Kim', hidden: [{s: 4, r: 0.15, main: false}, {s: 8, r: 0.25, main: false}, {s: 6, r: 0.60, main: true}]},
+      {name: 'Dậu', elem: 'Kim', hidden: [{s: 7, r: 1.0, main: true}]},
+      {name: 'Tuất', elem: 'Thổ', hidden: [{s: 7, r: 0.25, main: false}, {s: 3, r: 0.15, main: false}, {s: 4, r: 0.60, main: true}]},
+      {name: 'Hợi', elem: 'Thủy', hidden: [{s: 0, r: 0.30, main: false}, {s: 8, r: 0.70, main: true}]}
     ];
 
     const SOLAR_TERMS_JIE = [
-      { name: 'Lập Xuân',   lon: 315, branchIdx: 2 },
-      { name: 'Kinh Trập',  lon: 345, branchIdx: 3 },
-      { name: 'Thanh Minh', lon: 15,  branchIdx: 4 },
-      { name: 'Lập Hạ',     lon: 45,  branchIdx: 5 },
-      { name: 'Mang Chủng', lon: 75,  branchIdx: 6 },
-      { name: 'Tiểu Thử',   lon: 105, branchIdx: 7 },
-      { name: 'Lập Thu',    lon: 135, branchIdx: 8 },
-      { name: 'Bạch Lộ',    lon: 165, branchIdx: 9 },
-      { name: 'Hàn Lộ',     lon: 195, branchIdx: 10 },
-      { name: 'Lập Đông',   lon: 225, branchIdx: 11 },
-      { name: 'Đại Tuyết',  lon: 255, branchIdx: 0 },
-      { name: 'Tiểu Hàn',   lon: 285, branchIdx: 1 }
+      {name: 'Lập Xuân', lon: 315, branchIdx: 2},
+      {name: 'Kinh Trập', lon: 345, branchIdx: 3},
+      {name: 'Thanh Minh', lon: 15, branchIdx: 4},
+      {name: 'Lập Hạ', lon: 45, branchIdx: 5},
+      {name: 'Mang Chủng', lon: 75, branchIdx: 6},
+      {name: 'Tiểu Thử', lon: 105, branchIdx: 7},
+      {name: 'Lập Thu', lon: 135, branchIdx: 8},
+      {name: 'Bạch Lộ', lon: 165, branchIdx: 9},
+      {name: 'Hàn Lộ', lon: 195, branchIdx: 10},
+      {name: 'Lập Đông', lon: 225, branchIdx: 11},
+      {name: 'Đại Tuyết', lon: 255, branchIdx: 0},
+      {name: 'Tiểu Hàn', lon: 285, branchIdx: 1}
     ];
 
     const NA_YIN = [
@@ -819,20 +996,20 @@
       'Thiên Phúc', 'Thiên Dịch', 'Thiên Cô', 'Thiên Bí', 'Thiên Nghệ', 'Thiên Thọ'
     ];
 
-    function elemGenerates(a, b) { return (ELEM_IDX[a] + 1) % 5 === ELEM_IDX[b]; }
-    function elemControls(a, b)  { return (ELEM_IDX[a] + 2) % 5 === ELEM_IDX[b]; }
-    function getGeneratorOf(e)   { return ELEMENTS[(ELEM_IDX[e] + 4) % 5]; }
-    function getGeneratedBy(e)   { return ELEMENTS[(ELEM_IDX[e] + 1) % 5]; }
-    function getControllerOf(e)  { return ELEMENTS[(ELEM_IDX[e] + 3) % 5]; }
-    function getControlledBy(e)  { return ELEMENTS[(ELEM_IDX[e] + 2) % 5]; }
+    function elemGenerates(a, b) {return (ELEM_IDX[a] + 1) % 5 === ELEM_IDX[b];}
+    function elemControls(a, b) {return (ELEM_IDX[a] + 2) % 5 === ELEM_IDX[b];}
+    function getGeneratorOf(e) {return ELEMENTS[(ELEM_IDX[e] + 4) % 5];}
+    function getGeneratedBy(e) {return ELEMENTS[(ELEM_IDX[e] + 1) % 5];}
+    function getControllerOf(e) {return ELEMENTS[(ELEM_IDX[e] + 3) % 5];}
+    function getControlledBy(e) {return ELEMENTS[(ELEM_IDX[e] + 2) % 5];}
 
     function getTenGod(dayStemIdx, targetStemIdx, short = false) {
       const dm = STEMS[dayStemIdx], tg = STEMS[targetStemIdx];
       const same = (dayStemIdx % 2) === (targetStemIdx % 2);
       if (dm.elem === tg.elem) return same ? (short ? 'Tỷ' : 'Tỷ Kiên') : (short ? 'Kiếp' : 'Kiếp Tài');
       if (elemGenerates(dm.elem, tg.elem)) return same ? (short ? 'Thực' : 'Thực Thần') : (short ? 'Thương' : 'Thương Quan');
-      if (elemControls(dm.elem, tg.elem))  return same ? (short ? 'T.Tài' : 'Thiên Tài') : (short ? 'Tài' : 'Chính Tài');
-      if (elemControls(tg.elem, dm.elem))  return same ? (short ? 'Sát' : 'Thất Sát') : (short ? 'Quan' : 'Chính Quan');
+      if (elemControls(dm.elem, tg.elem)) return same ? (short ? 'T.Tài' : 'Thiên Tài') : (short ? 'Tài' : 'Chính Tài');
+      if (elemControls(tg.elem, dm.elem)) return same ? (short ? 'Sát' : 'Thất Sát') : (short ? 'Quan' : 'Chính Quan');
       if (elemGenerates(tg.elem, dm.elem)) return same ? (short ? 'Kiêu' : 'Thiên Ấn') : (short ? 'Ấn' : 'Chính Ấn');
       return '';
     }
@@ -849,7 +1026,7 @@
       return 0;
     }
 
-    function getNaYin(stemIdx, branchIdx) { return NA_YIN[Math.floor(getIdx60(stemIdx, branchIdx) / 2)]; }
+    function getNaYin(stemIdx, branchIdx) {return NA_YIN[Math.floor(getIdx60(stemIdx, branchIdx) / 2)];}
 
     function getKongWangPair(stemIdx, branchIdx) {
       const xun = Math.floor(getIdx60(stemIdx, branchIdx) / 10);
@@ -864,7 +1041,7 @@
      * 2. THUẬT TOÁN THIÊN VĂN (MEEUS) & ÂM LỊCH VIỆT NAM (HỒ NGỌC ĐỨC)
      *************************************************************************/
     const PI = Math.PI;
-    function INT(d) { return Math.floor(d); }
+    function INT(d) {return Math.floor(d);}
 
     function jdFromDate(dd, mm, yy) {
       const a = INT((14 - mm) / 12), y = yy + 4800 - a, m = mm + 12 * a - 3;
@@ -881,8 +1058,8 @@
       const M = 357.52911 + 35999.05029 * T - 0.0001537 * T * T;
       const Mrad = M * PI / 180;
       const C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(Mrad)
-              + (0.019993 - 0.000101 * T) * Math.sin(2 * Mrad)
-              + 0.000289 * Math.sin(3 * Mrad);
+        + (0.019993 - 0.000101 * T) * Math.sin(2 * Mrad)
+        + 0.000289 * Math.sin(3 * Mrad);
       const omega = (125.04 - 1934.136 * T) * PI / 180;
       return (((L0 + C - 0.00569 - 0.00478 * Math.sin(omega)) % 360) + 360) % 360;
     }
@@ -905,17 +1082,17 @@
       const Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
       const F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
       let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M)
-             - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr) - 0.0004 * Math.sin(dr * 3 * Mpr)
-             + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr)) - 0.0074 * Math.sin(dr * (M - Mpr))
-             + 0.0004 * Math.sin(dr * (2 * F + M)) - 0.0004 * Math.sin(dr * (2 * F - M))
-             - 0.0006 * Math.sin(dr * (2 * F + Mpr)) + 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+        - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr) - 0.0004 * Math.sin(dr * 3 * Mpr)
+        + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr)) - 0.0074 * Math.sin(dr * (M - Mpr))
+        + 0.0004 * Math.sin(dr * (2 * F + M)) - 0.0004 * Math.sin(dr * (2 * F - M))
+        - 0.0006 * Math.sin(dr * (2 * F + Mpr)) + 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
       const deltat = (T < -11)
         ? 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3
         : -0.000278 + 0.000265 * T + 0.000262 * T2;
       return Jd1 + C1 - deltat;
     }
-    function getNewMoonDay(k, tz) { return INT(newMoon(k) + 0.5 + tz / 24); }
-    function getSunLongitudeSector(jdn, tz) { return INT(getSolarLongitudeDeg(jdn - 0.5 - tz / 24) / 30); }
+    function getNewMoonDay(k, tz) {return INT(newMoon(k) + 0.5 + tz / 24);}
+    function getSunLongitudeSector(jdn, tz) {return INT(getSolarLongitudeDeg(jdn - 0.5 - tz / 24) / 30);}
     function getLunarMonth11(yy, tz) {
       const k = INT((jdFromDate(31, 12, yy) - 2415021) / 29.530588853);
       let nm = getNewMoonDay(k, tz);
@@ -925,7 +1102,7 @@
     function getLeapMonthOffset(a11, tz) {
       const k = INT((a11 - 2415021.076998695) / 29.530588853 + 0.5);
       let last = 0, i = 1, arc = getSunLongitudeSector(getNewMoonDay(k + i, tz), tz);
-      do { last = arc; i++; arc = getSunLongitudeSector(getNewMoonDay(k + i, tz), tz); } while (arc !== last && i < 14);
+      do {last = arc; i++; arc = getSunLongitudeSector(getNewMoonDay(k + i, tz), tz);} while (arc !== last && i < 14);
       return i - 1;
     }
     function convertSolar2Lunar(dd, mm, yy, tz) {
@@ -934,18 +1111,18 @@
       let monthStart = getNewMoonDay(k + 1, tz);
       if (monthStart > dayNumber) monthStart = getNewMoonDay(k, tz);
       let a11 = getLunarMonth11(yy, tz), b11 = a11, lunarYear;
-      if (a11 >= monthStart) { lunarYear = yy; a11 = getLunarMonth11(yy - 1, tz); }
-      else { lunarYear = yy + 1; b11 = getLunarMonth11(yy + 1, tz); }
+      if (a11 >= monthStart) {lunarYear = yy; a11 = getLunarMonth11(yy - 1, tz);}
+      else {lunarYear = yy + 1; b11 = getLunarMonth11(yy + 1, tz);}
       const lunarDay = dayNumber - monthStart + 1;
       const diff = INT((monthStart - a11) / 29);
       let lunarLeap = 0, lunarMonth = diff + 11;
       if (b11 - a11 > 365) {
         const leapMonthDiff = getLeapMonthOffset(a11, tz);
-        if (diff >= leapMonthDiff) { lunarMonth = diff + 10; if (diff === leapMonthDiff) lunarLeap = 1; }
+        if (diff >= leapMonthDiff) {lunarMonth = diff + 10; if (diff === leapMonthDiff) lunarLeap = 1;}
       }
       if (lunarMonth > 12) lunarMonth -= 12;
       if (lunarMonth >= 11 && diff < 4) lunarYear -= 1;
-      return { day: lunarDay, month: lunarMonth, year: lunarYear, leap: lunarLeap };
+      return {day: lunarDay, month: lunarMonth, year: lunarYear, leap: lunarLeap};
     }
 
     /*************************************************************************
@@ -959,13 +1136,13 @@
       const branches = [yb, mb, db, hb];
       const result = [[], [], [], []];
 
-      const tianYiMap = { 0:[1,7], 4:[1,7], 6:[1,7], 1:[0,8], 5:[0,8], 2:[11,9], 3:[11,9], 7:[2,6], 8:[3,5], 9:[3,5] };
-      const taiJiMap  = { 0:[0,6], 1:[0,6], 2:[3,9], 3:[3,9], 4:[4,10,1,7], 5:[4,10,1,7], 6:[2,11], 7:[2,11], 8:[5,8], 9:[5,8] };
-      const luMap = [2,3,5,6,5,6,8,9,11,0];
-      const yangRenMap = [3,2,6,5,6,5,9,8,0,11];
-      const wenChangMap = [5,6,8,9,8,9,11,0,2,3];
-      const hongLuanMap = [3,2,1,0,11,10,9,8,7,6,5,4];
-      const tianXiMap   = [9,8,7,6,5,4,3,2,1,0,11,10];
+      const tianYiMap = {0: [1, 7], 4: [1, 7], 6: [1, 7], 1: [0, 8], 5: [0, 8], 2: [11, 9], 3: [11, 9], 7: [2, 6], 8: [3, 5], 9: [3, 5]};
+      const taiJiMap = {0: [0, 6], 1: [0, 6], 2: [3, 9], 3: [3, 9], 4: [4, 10, 1, 7], 5: [4, 10, 1, 7], 6: [2, 11], 7: [2, 11], 8: [5, 8], 9: [5, 8]};
+      const luMap = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0];
+      const yangRenMap = [3, 2, 6, 5, 6, 5, 9, 8, 0, 11];
+      const wenChangMap = [5, 6, 8, 9, 8, 9, 11, 0, 2, 3];
+      const hongLuanMap = [3, 2, 1, 0, 11, 10, 9, 8, 7, 6, 5, 4];
+      const tianXiMap = [9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 11, 10];
 
       branches.forEach((b, i) => {
         if (tianYiMap[ds].includes(b)) result[i].push('Thiên Ất ngày');
@@ -978,8 +1155,8 @@
         if (i !== 0 && b === tianXiMap[yb]) result[i].push('Thiên Hỷ');
       });
 
-      const groupOf = (b) => [8,0,4].includes(b) ? 0 : ([2,6,10].includes(b) ? 1 : ([5,9,1].includes(b) ? 2 : 3));
-      const yiMa = [2,8,11,5], taoHua = [9,3,6,0], jiangXing = [0,6,9,3], huaGai = [4,10,1,7], jieSha = [5,11,2,8], wangShen = [11,5,8,2];
+      const groupOf = (b) => [8, 0, 4].includes(b) ? 0 : ([2, 6, 10].includes(b) ? 1 : ([5, 9, 1].includes(b) ? 2 : 3));
+      const yiMa = [2, 8, 11, 5], taoHua = [9, 3, 6, 0], jiangXing = [0, 6, 9, 3], huaGai = [4, 10, 1, 7], jieSha = [5, 11, 2, 8], wangShen = [11, 5, 8, 2];
       const gY = groupOf(yb), gD = groupOf(db);
       branches.forEach((b, i) => {
         if (b === yiMa[gY] || (i !== 2 && b === yiMa[gD])) result[i].push('Dịch Mã');
@@ -990,7 +1167,7 @@
         if (b === wangShen[gY] || (i !== 2 && b === wangShen[gD])) result[i].push('Vong Thần');
       });
 
-      const guChen = [2,2,5,5,5,8,8,8,11,11,11,2], guaSu = [10,10,1,1,1,4,4,4,7,7,7,10];
+      const guChen = [2, 2, 5, 5, 5, 8, 8, 8, 11, 11, 11, 2], guaSu = [10, 10, 1, 1, 1, 4, 4, 4, 7, 7, 7, 10];
       const tianYiBranch = (mb + 11) % 12;
       branches.forEach((b, i) => {
         if (i !== 0 && b === guChen[yb]) result[i].push('Cô Thần');
@@ -999,11 +1176,11 @@
       });
 
       const dayIdx = getIdx60(ds, db);
-      const shiE = [40,41,32,23,34,25,16,17,8,59];
+      const shiE = [40, 41, 32, 23, 34, 25, 16, 17, 8, 59];
       if (shiE.includes(dayIdx)) result[2].push('Thập Ác');
       if (shiE.includes(getIdx60(pillars[1].stem, pillars[1].branch))) result[1].push('Thập Ác');
-      if ([16,46,28,34].includes(dayIdx)) result[2].push('Khôi Canh');
-      if ([12,13,14,21,22,23,42,43,44,51,52,53].includes(dayIdx)) result[2].push('Âm Dương Sai Thác');
+      if ([16, 46, 28, 34].includes(dayIdx)) result[2].push('Khôi Canh');
+      if ([12, 13, 14, 21, 22, 23, 42, 43, 44, 51, 52, 53].includes(dayIdx)) result[2].push('Âm Dương Sai Thác');
 
       return result.map(arr => [...new Set(arr)]);
     }
@@ -1012,7 +1189,7 @@
      * 4. LẬP LÁ SỐ TỨ TRỤ, ĐẠI VẬN CHUẨN XÁC, MỆNH CUNG, THAI NGUYÊN
      *************************************************************************/
     function calculateBazi(input) {
-      const { name, y, m, d, hour, minute, gender, tz, lateZiNextDay } = input;
+      const {name, y, m, d, hour, minute, gender, tz, lateZiNextDay} = input;
       const birthJD = localToJD(y, m, d, hour, minute, tz);
       const birthLon = getSolarLongitudeDeg(birthJD);
 
@@ -1037,10 +1214,10 @@
       const hourStem = ((dayStem % 5) * 2 + hourBranch) % 10;
 
       const pillars = [
-        { key: 'year',  label: 'Trụ Năm',   stem: yearStem,  branch: yearBranch },
-        { key: 'month', label: 'Trụ Tháng', stem: monthStem, branch: monthBranch },
-        { key: 'day',   label: 'Trụ Ngày',  stem: dayStem,   branch: dayBranch, isDM: true },
-        { key: 'hour',  label: 'Trụ Giờ',   stem: hourStem,  branch: hourBranch }
+        {key: 'year', label: 'Trụ Năm', stem: yearStem, branch: yearBranch},
+        {key: 'month', label: 'Trụ Tháng', stem: monthStem, branch: monthBranch},
+        {key: 'day', label: 'Trụ Ngày', stem: dayStem, branch: dayBranch, isDM: true},
+        {key: 'hour', label: 'Trụ Giờ', stem: hourStem, branch: hourBranch}
       ];
 
       const lunar = convertSolar2Lunar(d, m, y, tz);
@@ -1124,17 +1301,17 @@
 
       const seasonalState = {}, seasonalCoeff = {};
       for (const el of ELEMENTS) {
-        if (el === monthElem) { seasonalState[el] = 'Vượng'; seasonalCoeff[el] = 1.45; }
-        else if (elemGenerates(monthElem, el)) { seasonalState[el] = 'Tướng'; seasonalCoeff[el] = 1.20; }
-        else if (elemGenerates(el, monthElem)) { seasonalState[el] = 'Hưu'; seasonalCoeff[el] = 0.90; }
-        else if (elemControls(el, monthElem))  { seasonalState[el] = 'Tù'; seasonalCoeff[el] = 0.75; }
-        else { seasonalState[el] = 'Tử'; seasonalCoeff[el] = 0.65; }
+        if (el === monthElem) {seasonalState[el] = 'Vượng'; seasonalCoeff[el] = 1.45;}
+        else if (elemGenerates(monthElem, el)) {seasonalState[el] = 'Tướng'; seasonalCoeff[el] = 1.20;}
+        else if (elemGenerates(el, monthElem)) {seasonalState[el] = 'Hưu'; seasonalCoeff[el] = 0.90;}
+        else if (elemControls(el, monthElem)) {seasonalState[el] = 'Tù'; seasonalCoeff[el] = 0.75;}
+        else {seasonalState[el] = 'Tử'; seasonalCoeff[el] = 0.65;}
       }
 
       const stemWeights = [10, 12, 10, 10];
       const branchWeights = [14, 34, 18, 16];
-      const scores = { 'Mộc': 0, 'Hỏa': 0, 'Thổ': 0, 'Kim': 0, 'Thủy': 0 };
-      const extScores = { 'Mộc': 0, 'Hỏa': 0, 'Thổ': 0, 'Kim': 0, 'Thủy': 0 };
+      const scores = {'Mộc': 0, 'Hỏa': 0, 'Thổ': 0, 'Kim': 0, 'Thủy': 0};
+      const extScores = {'Mộc': 0, 'Hỏa': 0, 'Thổ': 0, 'Kim': 0, 'Thủy': 0};
 
       pillars.forEach((p, idx) => {
         const sEl = STEMS[p.stem].elem;
@@ -1151,14 +1328,14 @@
       });
 
       const brSet = new Set(pillars.map(p => p.branch));
-      [[0,1,'Thổ'], [2,11,'Mộc'], [3,10,'Hỏa'], [4,9,'Kim'], [5,8,'Thủy'], [6,7,'Hỏa']].forEach(([a,b,el]) => {
-        if (brSet.has(a) && brSet.has(b)) { scores[el] += 8; extScores[el] += 8; }
+      [[0, 1, 'Thổ'], [2, 11, 'Mộc'], [3, 10, 'Hỏa'], [4, 9, 'Kim'], [5, 8, 'Thủy'], [6, 7, 'Hỏa']].forEach(([a, b, el]) => {
+        if (brSet.has(a) && brSet.has(b)) {scores[el] += 8; extScores[el] += 8;}
       });
       [
-        { s:[8,0,4], el:'Thủy' }, { s:[11,3,7], el:'Mộc' },
-        { s:[2,6,10], el:'Hỏa' }, { s:[5,9,1], el:'Kim' }
+        {s: [8, 0, 4], el: 'Thủy'}, {s: [11, 3, 7], el: 'Mộc'},
+        {s: [2, 6, 10], el: 'Hỏa'}, {s: [5, 9, 1], el: 'Kim'}
       ].forEach(sh => {
-        if (sh.s.every(x => brSet.has(x))) { scores[sh.el] += 18; extScores[sh.el] += 18; }
+        if (sh.s.every(x => brSet.has(x))) {scores[sh.el] += 18; extScores[sh.el] += 18;}
       });
 
       const totalScore = Object.values(scores).reduce((a, b) => a + b, 0);
@@ -1185,7 +1362,7 @@
         if (ls === 'Lâm Quan' || ls === 'Đế Vượng') hasMainPeerRoot = true;
         BRANCHES[p.branch].hidden.forEach(h => {
           const el = STEMS[h.s].elem;
-          if (el === dmElem) { rootCount += h.main ? 2 : 1; if (h.main) hasMainPeerRoot = true; }
+          if (el === dmElem) {rootCount += h.main ? 2 : 1; if (h.main) hasMainPeerRoot = true;}
           if (idx === 2 && el === resElem && h.main) hasDayBranchResource = true;
         });
       });
@@ -1204,9 +1381,9 @@
       const dacThe = visibleSupportStems >= 2 ? 'Đạt' : (visibleSupportStems === 1 ? 'Bán Đạt' : 'Không Đạt');
 
       const supportScore = extScores[dmElem] + extScores[resElem];
-      const drainScore   = extScores[outElem] + extScores[weaElem] + extScores[offElem];
-      const supportPct   = Number(((supportScore / (supportScore + drainScore)) * 100).toFixed(1));
-      const drainPct     = Number((100 - supportPct).toFixed(1));
+      const drainScore = extScores[outElem] + extScores[weaElem] + extScores[offElem];
+      const supportPct = Number(((supportScore / (supportScore + drainScore)) * 100).toFixed(1));
+      const drainPct = Number((100 - supportPct).toFixed(1));
 
       // Kiểm tra Tòng Cách NGHIÊM NGẶT
       const cannotFollowWeak = hasMainPeerRoot || hasDayBranchResource || (visibleSupportStems >= 1 && rootCount >= 1);
@@ -1238,9 +1415,9 @@
         layer1 = `Thế Tòng Vượng (${supportPct}%): Thuận theo dòng khí cường vượng của Nhật Chủ, lấy ${yongShen} (Tỷ Kiếp) làm Dụng Thần và ${xiShen} (Ấn) làm Hỷ Thần.`;
       } else if (isTongNhuoc) {
         const drains = [
-          { el: weaElem, sc: extScores[weaElem], n: 'Tài' },
-          { el: offElem, sc: extScores[offElem], n: 'Quan Sát' },
-          { el: outElem, sc: extScores[outElem], n: 'Thực Thương' }
+          {el: weaElem, sc: extScores[weaElem], n: 'Tài'},
+          {el: offElem, sc: extScores[offElem], n: 'Quan Sát'},
+          {el: outElem, sc: extScores[outElem], n: 'Thực Thương'}
         ].sort((a, b) => b.sc - a.sc);
         yongShen = drains[0].el; xiShen = drains[1].el; jiShen = dmElem;
         layer1 = `Thế Tòng ${drains[0].n} (${supportPct}%): Nhật Chủ vô căn, thuận theo hành mạnh nhất là ${yongShen} làm Dụng Thần, ${xiShen} làm Hỷ Thần.`;
@@ -1341,44 +1518,44 @@
     /*************************************************************************
      * 6. BỘ MÁY QUÉT TƯƠNG TÁC CHUYÊN SÂU (HỢP HÓA / TAM HỢP / HÌNH / XUNG / PHÁ / HẠI)
      *************************************************************************/
-    const STEM_HE    = [[0,5,'Thổ'], [1,6,'Kim'], [2,7,'Thủy'], [3,8,'Mộc'], [4,9,'Hỏa']];
-    const STEM_CHONG = [[0,6], [1,7], [2,8], [3,9]];
-    const BR_HE      = [[0,1,'Thổ'], [2,11,'Mộc'], [3,10,'Hỏa'], [4,9,'Kim'], [5,8,'Thủy'], [6,7,'Hỏa/Thổ']];
-    const BR_CHONG   = [[0,6], [1,7], [2,8], [3,9], [4,10], [5,11]];
-    const BR_HAI     = [[0,7], [1,6], [2,5], [3,4], [8,11], [9,10]];
-    const BR_PHA     = [[0,9], [3,6], [4,1], [10,7], [2,11], [5,8]];
-    const BR_XING    = [
-      [0,3,'Vô Lễ Chi Hình'], [2,5,'Vô Ân Chi Hình'], [5,8,'Vô Ân Chi Hình'], [2,8,'Vô Ân Chi Hình'],
-      [1,10,'Trì Thế Chi Hình'], [10,7,'Trì Thế Chi Hình'], [1,7,'Trì Thế Chi Hình']
+    const STEM_HE = [[0, 5, 'Thổ'], [1, 6, 'Kim'], [2, 7, 'Thủy'], [3, 8, 'Mộc'], [4, 9, 'Hỏa']];
+    const STEM_CHONG = [[0, 6], [1, 7], [2, 8], [3, 9]];
+    const BR_HE = [[0, 1, 'Thổ'], [2, 11, 'Mộc'], [3, 10, 'Hỏa'], [4, 9, 'Kim'], [5, 8, 'Thủy'], [6, 7, 'Hỏa/Thổ']];
+    const BR_CHONG = [[0, 6], [1, 7], [2, 8], [3, 9], [4, 10], [5, 11]];
+    const BR_HAI = [[0, 7], [1, 6], [2, 5], [3, 4], [8, 11], [9, 10]];
+    const BR_PHA = [[0, 9], [3, 6], [4, 1], [10, 7], [2, 11], [5, 8]];
+    const BR_XING = [
+      [0, 3, 'Vô Lễ Chi Hình'], [2, 5, 'Vô Ân Chi Hình'], [5, 8, 'Vô Ân Chi Hình'], [2, 8, 'Vô Ân Chi Hình'],
+      [1, 10, 'Trì Thế Chi Hình'], [10, 7, 'Trì Thế Chi Hình'], [1, 7, 'Trì Thế Chi Hình']
     ];
-    const SELF_XING  = [4, 6, 9, 11];
+    const SELF_XING = [4, 6, 9, 11];
     const SAN_HE = [
-      { arr:[8,0,4],  el:'Thủy', name:'Thân–Tý–Thìn' },
-      { arr:[11,3,7], el:'Mộc',  name:'Hợi–Mão–Mùi' },
-      { arr:[2,6,10], el:'Hỏa',  name:'Dần–Ngọ–Tuất' },
-      { arr:[5,9,1],  el:'Kim',  name:'Tỵ–Dậu–Sửu' }
+      {arr: [8, 0, 4], el: 'Thủy', name: 'Thân–Tý–Thìn'},
+      {arr: [11, 3, 7], el: 'Mộc', name: 'Hợi–Mão–Mùi'},
+      {arr: [2, 6, 10], el: 'Hỏa', name: 'Dần–Ngọ–Tuất'},
+      {arr: [5, 9, 1], el: 'Kim', name: 'Tỵ–Dậu–Sửu'}
     ];
     const SAN_HUI = [
-      { arr:[2,3,4],  el:'Mộc',  name:'Dần–Mão–Thìn (Đông Phương Mộc)' },
-      { arr:[5,6,7],  el:'Hỏa',  name:'Tỵ–Ngọ–Mùi (Nam Phương Hỏa)' },
-      { arr:[8,9,10], el:'Kim',  name:'Thân–Dậu–Tuất (Tây Phương Kim)' },
-      { arr:[11,0,1], el:'Thủy', name:'Hợi–Tý–Sửu (Bắc Phương Thủy)' }
+      {arr: [2, 3, 4], el: 'Mộc', name: 'Dần–Mão–Thìn (Đông Phương Mộc)'},
+      {arr: [5, 6, 7], el: 'Hỏa', name: 'Tỵ–Ngọ–Mùi (Nam Phương Hỏa)'},
+      {arr: [8, 9, 10], el: 'Kim', name: 'Thân–Dậu–Tuất (Tây Phương Kim)'},
+      {arr: [11, 0, 1], el: 'Thủy', name: 'Hợi–Tý–Sửu (Bắc Phương Thủy)'}
     ];
 
     function getRoleLabel(el, analysis) {
-      if (el === analysis.yongShen) return { text: 'Dụng Thần', cls: 'text-emerald-700 bg-emerald-50 border-emerald-200' };
-      if (el === analysis.xiShen)   return { text: 'Hỷ Thần',   cls: 'text-sky-700 bg-sky-50 border-sky-200' };
-      if (el === analysis.jiShen || el === analysis.chouShen) return { text: 'Kỵ Thần', cls: 'text-rose-700 bg-rose-50 border-rose-200' };
-      return { text: 'Nhàn Thần', cls: 'text-stone-600 bg-stone-100 border-stone-200' };
+      if (el === analysis.yongShen) return {text: 'Dụng Thần', cls: 'text-emerald-700 bg-emerald-50 border-emerald-200'};
+      if (el === analysis.xiShen) return {text: 'Hỷ Thần', cls: 'text-sky-700 bg-sky-50 border-sky-200'};
+      if (el === analysis.jiShen || el === analysis.chouShen) return {text: 'Kỵ Thần', cls: 'text-rose-700 bg-rose-50 border-rose-200'};
+      return {text: 'Nhàn Thần', cls: 'text-stone-600 bg-stone-100 border-stone-200'};
     }
 
     function analyzeInternalCanChi(s, b) {
       const sEl = STEMS[s].elem, bEl = BRANCHES[b].elem;
-      if (sEl === bEl) return { tag: 'Tỷ Hòa (Khí Chuyên Nhất)', desc: `Can ${STEMS[s].name} và Chi ${BRANCHES[b].name} đồng hành ${sEl}, năng lượng thuần nhất và bộc lộ rất rõ ràng.` };
-      if (elemGenerates(sEl, bEl)) return { tag: 'Can Sinh Chi', desc: `Thiên Can (${sEl}) sinh Địa Chi (${bEl}), lực lượng dồn xuống nền tảng thực chất bên dưới.` };
-      if (elemGenerates(bEl, sEl)) return { tag: 'Chi Sinh Can (Đắc Lực)', desc: `Địa Chi (${bEl}) dưỡng Thiên Can (${sEl}), gốc rễ nâng đỡ bề nổi nên cát hung thể hiện mạnh mẽ.` };
-      if (elemControls(sEl, bEl))  return { tag: 'Cái Đầu (Can Khắc Chi)', desc: `Thiên Can (${sEl}) khắc áp Địa Chi (${bEl}), lực lượng Địa Chi bị giảm bớt khoảng 30–40%.` };
-      return { tag: 'Triệt Cước (Chi Khắc Can)', desc: `Địa Chi (${bEl}) khắc ngược Thiên Can (${sEl}), bề ngoài dễ gặp cản trở, lực Thiên Can bị suy giảm.` };
+      if (sEl === bEl) return {tag: 'Tỷ Hòa (Khí Chuyên Nhất)', desc: `Can ${STEMS[s].name} và Chi ${BRANCHES[b].name} đồng hành ${sEl}, năng lượng thuần nhất và bộc lộ rất rõ ràng.`};
+      if (elemGenerates(sEl, bEl)) return {tag: 'Can Sinh Chi', desc: `Thiên Can (${sEl}) sinh Địa Chi (${bEl}), lực lượng dồn xuống nền tảng thực chất bên dưới.`};
+      if (elemGenerates(bEl, sEl)) return {tag: 'Chi Sinh Can (Đắc Lực)', desc: `Địa Chi (${bEl}) dưỡng Thiên Can (${sEl}), gốc rễ nâng đỡ bề nổi nên cát hung thể hiện mạnh mẽ.`};
+      if (elemControls(sEl, bEl)) return {tag: 'Cái Đầu (Can Khắc Chi)', desc: `Thiên Can (${sEl}) khắc áp Địa Chi (${bEl}), lực lượng Địa Chi bị giảm bớt khoảng 30–40%.`};
+      return {tag: 'Triệt Cước (Chi Khắc Can)', desc: `Địa Chi (${bEl}) khắc ngược Thiên Can (${sEl}), bề ngoài dễ gặp cản trở, lực Thiên Can bị suy giảm.`};
     }
 
     function detectPairInteractions(pillars) {
@@ -1388,14 +1565,14 @@
         for (let j = i + 1; j < 4; j++) {
           const s1 = pillars[i].stem, s2 = pillars[j].stem;
           const b1 = pillars[i].branch, b2 = pillars[j].branch;
-          for (const [x, y, h] of STEM_HE) if ((s1===x&&s2===y)||(s1===y&&s2===x)) res.push({ type: 'good', text: `Thiên Can Ngũ Hợp: ${STEMS[s1].name} (${names[i]}) – ${STEMS[s2].name} (${names[j]}) hóa ${h}` });
-          for (const [x, y] of STEM_CHONG) if ((s1===x&&s2===y)||(s1===y&&s2===x)) res.push({ type: 'bad', text: `Thiên Can Tương Xung: ${STEMS[s1].name} (${names[i]}) – ${STEMS[s2].name} (${names[j]})` });
-          for (const [x, y, h] of BR_HE) if ((b1===x&&b2===y)||(b1===y&&b2===x)) res.push({ type: 'good', text: `Địa Chi Lục Hợp: ${BRANCHES[b1].name} (${names[i]}) – ${BRANCHES[b2].name} (${names[j]}) hóa ${h}` });
-          for (const [x, y] of BR_CHONG) if ((b1===x&&b2===y)||(b1===y&&b2===x)) res.push({ type: 'bad', text: `Địa Chi Lục Xung: ${BRANCHES[b1].name} (${names[i]}) – ${BRANCHES[b2].name} (${names[j]})` });
-          for (const [x, y] of BR_HAI) if ((b1===x&&b2===y)||(b1===y&&b2===x)) res.push({ type: 'warn', text: `Địa Chi Lục Hại: ${BRANCHES[b1].name} (${names[i]}) – ${BRANCHES[b2].name} (${names[j]})` });
-          for (const [x, y] of BR_PHA) if ((b1===x&&b2===y)||(b1===y&&b2===x)) res.push({ type: 'warn', text: `Địa Chi Lục Phá: ${BRANCHES[b1].name} (${names[i]}) – ${BRANCHES[b2].name} (${names[j]})` });
-          for (const [x, y, label] of BR_XING) if ((b1===x&&b2===y)||(b1===y&&b2===x)) res.push({ type: 'warn', text: `Địa Chi Tương Hình (${label}): ${BRANCHES[b1].name} (${names[i]}) – ${BRANCHES[b2].name} (${names[j]})` });
-          if (b1 === b2 && SELF_XING.includes(b1)) res.push({ type: 'warn', text: `Tự Hình: ${BRANCHES[b1].name} (${names[i]} & ${names[j]})` });
+          for (const [x, y, h] of STEM_HE) if ((s1 === x && s2 === y) || (s1 === y && s2 === x)) res.push({type: 'good', text: `Thiên Can Ngũ Hợp: ${STEMS[s1].name} (${names[i]}) – ${STEMS[s2].name} (${names[j]}) hóa ${h}`});
+          for (const [x, y] of STEM_CHONG) if ((s1 === x && s2 === y) || (s1 === y && s2 === x)) res.push({type: 'bad', text: `Thiên Can Tương Xung: ${STEMS[s1].name} (${names[i]}) – ${STEMS[s2].name} (${names[j]})`});
+          for (const [x, y, h] of BR_HE) if ((b1 === x && b2 === y) || (b1 === y && b2 === x)) res.push({type: 'good', text: `Địa Chi Lục Hợp: ${BRANCHES[b1].name} (${names[i]}) – ${BRANCHES[b2].name} (${names[j]}) hóa ${h}`});
+          for (const [x, y] of BR_CHONG) if ((b1 === x && b2 === y) || (b1 === y && b2 === x)) res.push({type: 'bad', text: `Địa Chi Lục Xung: ${BRANCHES[b1].name} (${names[i]}) – ${BRANCHES[b2].name} (${names[j]})`});
+          for (const [x, y] of BR_HAI) if ((b1 === x && b2 === y) || (b1 === y && b2 === x)) res.push({type: 'warn', text: `Địa Chi Lục Hại: ${BRANCHES[b1].name} (${names[i]}) – ${BRANCHES[b2].name} (${names[j]})`});
+          for (const [x, y] of BR_PHA) if ((b1 === x && b2 === y) || (b1 === y && b2 === x)) res.push({type: 'warn', text: `Địa Chi Lục Phá: ${BRANCHES[b1].name} (${names[i]}) – ${BRANCHES[b2].name} (${names[j]})`});
+          for (const [x, y, label] of BR_XING) if ((b1 === x && b2 === y) || (b1 === y && b2 === x)) res.push({type: 'warn', text: `Địa Chi Tương Hình (${label}): ${BRANCHES[b1].name} (${names[i]}) – ${BRANCHES[b2].name} (${names[j]})`});
+          if (b1 === b2 && SELF_XING.includes(b1)) res.push({type: 'warn', text: `Tự Hình: ${BRANCHES[b1].name} (${names[i]} & ${names[j]})`});
         }
       }
       return res;
@@ -1451,8 +1628,8 @@
           });
         }
 
-        const isStemChong = STEM_CHONG.some(([x, y]) => (s1===x&&s2===y)||(s1===y&&s2===x));
-        const isBrChong   = BR_CHONG.some(([x, y]) => (b1===x&&b2===y)||(b1===y&&b2===x));
+        const isStemChong = STEM_CHONG.some(([x, y]) => (s1 === x && s2 === y) || (s1 === y && s2 === x));
+        const isBrChong = BR_CHONG.some(([x, y]) => (b1 === x && b2 === y) || (b1 === y && b2 === x));
 
         if (isStemChong && isBrChong) {
           notes.push({
@@ -1463,7 +1640,7 @@
         } else {
           // Can Hợp (Hợp Hóa vs Hợp Trói)
           for (const [x, y, h] of STEM_HE) {
-            if ((s1===x&&s2===y)||(s1===y&&s2===x)) {
+            if ((s1 === x && s2 === y) || (s1 === y && s2 === x)) {
               const hoaThanh = (monthElem === h || elemGenerates(monthElem, h));
               const role = getRoleLabel(h, analysis);
               notes.push({
@@ -1481,7 +1658,7 @@
             });
           }
           for (const [x, y, h] of BR_HE) {
-            if ((b1===x&&b2===y)||(b1===y&&b2===x)) {
+            if ((b1 === x && b2 === y) || (b1 === y && b2 === x)) {
               notes.push({
                 badge: 'LỤC HỢP',
                 badgeCls: 'bg-emerald-50 text-emerald-800 border-emerald-200',
@@ -1498,7 +1675,7 @@
             });
           }
           for (const [x, y, xingName] of BR_XING) {
-            if ((b1===x&&b2===y)||(b1===y&&b2===x)) {
+            if ((b1 === x && b2 === y) || (b1 === y && b2 === x)) {
               notes.push({
                 badge: 'TƯƠNG HÌNH',
                 badgeCls: 'bg-amber-50 text-amber-900 border-amber-200',
@@ -1514,7 +1691,7 @@
             });
           }
           for (const [x, y] of BR_PHA) {
-            if ((b1===x&&b2===y)||(b1===y&&b2===x)) {
+            if ((b1 === x && b2 === y) || (b1 === y && b2 === x)) {
               notes.push({
                 badge: 'LỤC PHÁ',
                 badgeCls: 'bg-orange-50 text-orange-800 border-orange-200',
@@ -1523,7 +1700,7 @@
             }
           }
           for (const [x, y] of BR_HAI) {
-            if ((b1===x&&b2===y)||(b1===y&&b2===x)) {
+            if ((b1 === x && b2 === y) || (b1 === y && b2 === x)) {
               notes.push({
                 badge: 'LỤC HẠI',
                 badgeCls: 'bg-amber-50 text-amber-800 border-amber-200',
@@ -1551,11 +1728,11 @@
       score = Math.max(10, Math.min(98, Math.round(score)));
 
       let label = 'Bình Hòa', cls = 'bg-amber-100 text-amber-800 border-amber-200';
-      if (score >= 78) { label = 'Đại Cát'; cls = 'bg-emerald-100 text-emerald-800 border-emerald-200'; }
-      else if (score >= 60) { label = 'Tiểu Cát'; cls = 'bg-emerald-50 text-emerald-700 border-emerald-200'; }
-      else if (score <= 28) { label = 'Biến Động Mạnh'; cls = 'bg-rose-100 text-rose-800 border-rose-200'; }
-      else if (score <= 42) { label = 'Cần Thận Trọng'; cls = 'bg-rose-50 text-rose-700 border-rose-200'; }
-      return { score, label, cls, sEl, bEl };
+      if (score >= 78) {label = 'Đại Cát'; cls = 'bg-emerald-100 text-emerald-800 border-emerald-200';}
+      else if (score >= 60) {label = 'Tiểu Cát'; cls = 'bg-emerald-50 text-emerald-700 border-emerald-200';}
+      else if (score <= 28) {label = 'Biến Động Mạnh'; cls = 'bg-rose-100 text-rose-800 border-rose-200';}
+      else if (score <= 42) {label = 'Cần Thận Trọng'; cls = 'bg-rose-50 text-rose-700 border-rose-200';}
+      return {score, label, cls, sEl, bEl};
     }
 
     /*************************************************************************
@@ -1585,7 +1762,7 @@
       renderCachCucAndRelations(data);
       renderLuckAnalysisSection(data);
       renderAllTabs(data);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({top: 0, behavior: 'smooth'});
     }
 
     function backToLanding() {
@@ -1595,11 +1772,11 @@
       topActions.classList.remove('flex');
       document.getElementById('heroAndFormSection').classList.remove('hidden');
       document.getElementById('landingContent').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({top: 0, behavior: 'smooth'});
     }
 
     function renderMenhBan(data) {
-      const { input, lunar, pillars, shenSha } = data;
+      const {input, lunar, pillars, shenSha} = data;
       const pad = n => String(n).padStart(2, '0');
       const isYangYear = (pillars[0].stem % 2 === 0);
       const genderLabel = (isYangYear ? 'Dương ' : 'Âm ') + (input.gender === 'male' ? 'Nam' : 'Nữ');
@@ -1628,13 +1805,13 @@
         <tr>
           <td class="mb-label-col">BÁT TỰ</td>
           ${pillars.map(p => {
-            const st = STEMS[p.stem], br = BRANCHES[p.branch];
-            return `
+        const st = STEMS[p.stem], br = BRANCHES[p.branch];
+        return `
               <td class="py-3">
                 <div class="text-[27px] font-extrabold leading-tight tracking-wide ${ELEM_META[st.elem].cls}">${st.name.toUpperCase()}</div>
                 <div class="text-[27px] font-extrabold leading-tight tracking-wide mt-1 ${ELEM_META[br.elem].cls}">${br.name.toUpperCase()}</div>
               </td>`;
-          }).join('')}
+      }).join('')}
         </tr>
         <tr>
           <td class="mb-label-col">TÀNG ẨN</td>
@@ -1699,7 +1876,7 @@
     }
 
     function renderMenhBanLuckRows() {
-      const { daYun, input } = currentData;
+      const {daYun, input} = currentData;
       const dySelected = daYun[selectedDaYunIdx];
       const baseYear1 = dySelected.yearStart;
       const baseYear2 = baseYear1 + 10;
@@ -1727,7 +1904,7 @@
           const yr = startYear + i;
           const s = ((yr - 4) % 10 + 10) % 10;
           const b = ((yr - 4) % 12 + 12) % 12;
-          years.push({ yr, s, b, age: (yr - input.y) + 1 });
+          years.push({yr, s, b, age: (yr - input.y) + 1});
         }
         return `
           <tr>
@@ -1824,10 +2001,10 @@
         : (v.includes('Bán') || v.includes('Có') ? 'bg-amber-100 text-amber-800 border-amber-200' : 'bg-rose-100 text-rose-800 border-rose-200');
 
       document.getElementById('dmCriteria').innerHTML = [
-        { t: 'Đắc Lệnh', v: analysis.dacLenh },
-        { t: 'Đắc Địa',  v: analysis.dacDia },
-        { t: 'Đắc Thế',  v: analysis.dacThe },
-        { t: 'Cách Cục', v: analysis.tongStatus }
+        {t: 'Đắc Lệnh', v: analysis.dacLenh},
+        {t: 'Đắc Địa', v: analysis.dacDia},
+        {t: 'Đắc Thế', v: analysis.dacThe},
+        {t: 'Cách Cục', v: analysis.tongStatus}
       ].map(c => `
         <div class="p-2 rounded-xl border bg-stone-50 border-stone-200 text-center">
           <span class="text-[11px] font-bold text-stone-700 block mb-1">${c.t}</span>
@@ -1856,16 +2033,16 @@
     }
 
     const TEN_GOD_DESC = {
-      'Tỷ Kiên':    'Tự lập, kiên định, trọng bạn bè đồng nghiệp; dễ cạnh tranh ngang hàng.',
-      'Kiếp Tài':   'Cạnh tranh, dám liều, giỏi giao tế; dễ hao tài vì người khác.',
-      'Thực Thần':  'Tài năng, sự hưởng thụ, phúc lộc; ôn hòa, giàu óc sáng tạo.',
-      'Thương Quan':'Tài hoa, lý lẽ sắc bén, thích phá lệ; dễ va chạm với bề trên.',
-      'Chính Tài':  'Tiền lương, tài sản bền; cần kiệm, thực tế; với nam còn chỉ người vợ.',
-      'Thiên Tài':  'Tài lộc bất ngờ, kinh doanh, xoay vòng vốn; hào phóng, năng động.',
+      'Tỷ Kiên': 'Tự lập, kiên định, trọng bạn bè đồng nghiệp; dễ cạnh tranh ngang hàng.',
+      'Kiếp Tài': 'Cạnh tranh, dám liều, giỏi giao tế; dễ hao tài vì người khác.',
+      'Thực Thần': 'Tài năng, sự hưởng thụ, phúc lộc; ôn hòa, giàu óc sáng tạo.',
+      'Thương Quan': 'Tài hoa, lý lẽ sắc bén, thích phá lệ; dễ va chạm với bề trên.',
+      'Chính Tài': 'Tiền lương, tài sản bền; cần kiệm, thực tế; với nam còn chỉ người vợ.',
+      'Thiên Tài': 'Tài lộc bất ngờ, kinh doanh, xoay vòng vốn; hào phóng, năng động.',
       'Chính Quan': 'Danh dự, kỷ luật, chức vị, khuôn phép; với nữ còn chỉ người chồng.',
-      'Thất Sát':   'Áp lực, quyền uy, thử thách; gan dạ, quyết liệt khi được chế ngự.',
-      'Chính Ấn':   'Mẹ, học vấn, bằng cấp, sự che chở; nhân hậu, ham học.',
-      'Thiên Ấn':   'Trực giác, chuyên môn độc đáo, tư duy khác biệt; dễ đa nghi, cô độc.'
+      'Thất Sát': 'Áp lực, quyền uy, thử thách; gan dạ, quyết liệt khi được chế ngự.',
+      'Chính Ấn': 'Mẹ, học vấn, bằng cấp, sự che chở; nhân hậu, ham học.',
+      'Thiên Ấn': 'Trực giác, chuyên môn độc đáo, tư duy khác biệt; dễ đa nghi, cô độc.'
     };
 
     function determineCachCuc(pillars, analysis) {
@@ -1980,8 +2157,8 @@
 
       // 3. Tam Hình đầy đủ (Dần–Tỵ–Thân, Sửu–Tuất–Mùi)
       const fullXingGroups = [
-        { arr: [2, 5, 8], name: 'Vô Ân Chi Hình' },
-        { arr: [1, 10, 7], name: 'Trì Thế Chi Hình' }
+        {arr: [2, 5, 8], name: 'Vô Ân Chi Hình'},
+        {arr: [1, 10, 7], name: 'Trì Thế Chi Hình'}
       ];
       const coveredFullXingPairs = new Set();
       fullXingGroups.forEach(g => {
@@ -2116,7 +2293,7 @@
     }
 
     function renderCachCucAndRelations(data) {
-      const { pillars, analysis, nhatKhongPair } = data;
+      const {pillars, analysis, nhatKhongPair} = data;
       const dmStem = pillars[2].stem;
 
       // 1. Cột trái: Cách Cục & Ý Nghĩa Thập Thần Trong Lá Số
@@ -2163,7 +2340,7 @@
     }
 
     function renderLuckAnalysisSection(data) {
-      const { pillars, daYun, analysis, input } = data;
+      const {pillars, daYun, analysis, input} = data;
       const dy = daYun[selectedDaYunIdx];
       const lnStem = ((selectedLiuNienYear - 4) % 10 + 10) % 10;
       const lnBranch = ((selectedLiuNienYear - 4) % 12 + 12) % 12;
@@ -2182,10 +2359,10 @@
       const lnInternal = analyzeInternalCanChi(lnStem, lnBranch);
 
       const natalTargets = [
-        { label: 'Trụ Năm',   stem: pillars[0].stem, branch: pillars[0].branch, meaning: 'Tổ tiên, cha mẹ & nền tảng (Trụ Năm)' },
-        { label: 'Trụ Tháng', stem: pillars[1].stem, branch: pillars[1].branch, meaning: 'Sự nghiệp, môi trường & anh em (Trụ Tháng)' },
-        { label: 'Trụ Ngày',  stem: pillars[2].stem, branch: pillars[2].branch, meaning: 'Bản thân & cung Phu Thê (Trụ Ngày)' },
-        { label: 'Trụ Giờ',   stem: pillars[3].stem, branch: pillars[3].branch, meaning: 'Con cái, hậu vận & tài sản (Trụ Giờ)' }
+        {label: 'Trụ Năm', stem: pillars[0].stem, branch: pillars[0].branch, meaning: 'Tổ tiên, cha mẹ & nền tảng (Trụ Năm)'},
+        {label: 'Trụ Tháng', stem: pillars[1].stem, branch: pillars[1].branch, meaning: 'Sự nghiệp, môi trường & anh em (Trụ Tháng)'},
+        {label: 'Trụ Ngày', stem: pillars[2].stem, branch: pillars[2].branch, meaning: 'Bản thân & cung Phu Thê (Trụ Ngày)'},
+        {label: 'Trụ Giờ', stem: pillars[3].stem, branch: pillars[3].branch, meaning: 'Con cái, hậu vận & tài sản (Trụ Giờ)'}
       ];
       const natalBranches = pillars.map(p => p.branch);
 
@@ -2193,7 +2370,7 @@
         dy.stem, dy.branch, natalTargets, natalBranches, pillars[1].branch, analysis
       );
       const lnTargets = [
-        { label: `Đại Vận ${STEMS[dy.stem].name} ${BRANCHES[dy.branch].name}`, stem: dy.stem, branch: dy.branch, meaning: 'xu hướng 10 năm hiện tại', isDaYun: true },
+        {label: `Đại Vận ${STEMS[dy.stem].name} ${BRANCHES[dy.branch].name}`, stem: dy.stem, branch: dy.branch, meaning: 'xu hướng 10 năm hiện tại', isDaYun: true},
         ...natalTargets
       ];
       const lnNotes = scanComprehensiveInteractions(
@@ -2298,7 +2475,7 @@
     }
 
     function buildPersonalityAnalysis(data) {
-      const { pillars, analysis, shenSha } = data;
+      const {pillars, analysis, shenSha} = data;
       const dmIdx = pillars[2].stem;
       const dmName = STEMS[dmIdx].name;
       const dmElem = analysis.dmElem;
@@ -2310,53 +2487,53 @@
       const dmCoreMap = [
         { // Giáp
           strong: 'Cái tôi mạnh mẽ, chính trực, có chính kiến rõ ràng và tinh thần tự chủ cao; không thích bị áp đặt, khi đã quyết thì làm tới cùng nhưng đôi khi hơi cứng nhắc, khó nhượng bộ.',
-          mid:    'Quân tử, quang minh, giàu trách nhiệm và biết tiến thoái hợp lý; sống có nguyên tắc nhưng vẫn giữ được sự bao dung với người xung quanh.',
-          weak:   'Nhân hậu, thiện lương, hay suy nghĩ cho người khác; bên ngoài điềm đạm nhưng bên trong dễ chịu áp lực khi phải gánh vác quá nhiều việc cùng lúc.'
+          mid: 'Quân tử, quang minh, giàu trách nhiệm và biết tiến thoái hợp lý; sống có nguyên tắc nhưng vẫn giữ được sự bao dung với người xung quanh.',
+          weak: 'Nhân hậu, thiện lương, hay suy nghĩ cho người khác; bên ngoài điềm đạm nhưng bên trong dễ chịu áp lực khi phải gánh vác quá nhiều việc cùng lúc.'
         },
         { // Ất
           strong: 'Bề ngoài mềm mại, khéo léo nhưng nội lực rất bền bỉ và kiên định; giỏi xoay xở, thích nghi tốt, tuy nhiên khi bị dồn ép cũng rất bướng bỉnh và khó lay chuyển.',
-          mid:    'Tinh tế, hòa nhã, biết lắng nghe và ứng xử khéo léo; dễ tạo thiện cảm trong giao tiếp và giữ được sự cân bằng giữa tình cảm với lý trí.',
-          weak:   'Nhạy cảm, giàu lòng trắc ẩn, sống thiên về cảm xúc và hay cả nể; dễ do dự trước quyết định lớn và cần một môi trường ổn định để phát huy thế mạnh.'
+          mid: 'Tinh tế, hòa nhã, biết lắng nghe và ứng xử khéo léo; dễ tạo thiện cảm trong giao tiếp và giữ được sự cân bằng giữa tình cảm với lý trí.',
+          weak: 'Nhạy cảm, giàu lòng trắc ẩn, sống thiên về cảm xúc và hay cả nể; dễ do dự trước quyết định lớn và cần một môi trường ổn định để phát huy thế mạnh.'
         },
         { // Bính
           strong: 'Nhiệt huyết, bộc trực, hào phóng và giàu năng lượng dẫn dắt; làm việc nhanh gọn nhưng đôi khi nóng nảy, thẳng lời hoặc thiếu kiên nhẫn với tiểu tiết.',
-          mid:    'Ấm áp, cởi mở, lạc quan và biết truyền cảm hứng; giao tiếp tự nhiên, trọng lễ nghĩa và giữ được sự điềm tĩnh cần thiết.',
-          weak:   'Tốt bụng, nhiệt tình nhưng sức bền dễ giảm khi áp lực kéo dài; hay tự ôm lo âu vào lòng, dễ chùng xuống nếu thiếu sự ghi nhận.'
+          mid: 'Ấm áp, cởi mở, lạc quan và biết truyền cảm hứng; giao tiếp tự nhiên, trọng lễ nghĩa và giữ được sự điềm tĩnh cần thiết.',
+          weak: 'Tốt bụng, nhiệt tình nhưng sức bền dễ giảm khi áp lực kéo dài; hay tự ôm lo âu vào lòng, dễ chùng xuống nếu thiếu sự ghi nhận.'
         },
         { // Đinh
           strong: 'Sâu sắc, sắc bén, có trực giác tốt và ý chí theo đuổi mục tiêu rất dai dẳng; bên ngoài ôn hòa nhưng bên trong quyết liệt, đôi khi hơi đa nghi và khó tính.',
-          mid:    'Chu đáo, tinh tế, biết quan sát tâm lý người khác; làm việc cẩn trọng, có chiều sâu và trọng chữ tín.',
-          weak:   'Giàu nội tâm, nhạy cảm, sống tình cảm và hay suy tư; dễ bị ảnh hưởng bởi thái độ của người xung quanh, cần rèn thêm sự dứt khoát.'
+          mid: 'Chu đáo, tinh tế, biết quan sát tâm lý người khác; làm việc cẩn trọng, có chiều sâu và trọng chữ tín.',
+          weak: 'Giàu nội tâm, nhạy cảm, sống tình cảm và hay suy tư; dễ bị ảnh hưởng bởi thái độ của người xung quanh, cần rèn thêm sự dứt khoát.'
         },
         { // Mậu
           strong: 'Vững vàng, trầm ổn, trọng chữ tín và có sức chịu đựng đáng nể; sống thực tế, nguyên tắc nhưng đôi lúc bảo thủ, chậm thích nghi với thay đổi đột ngột.',
-          mid:    'Điềm đạm, đáng tin cậy, xử lý vấn đề chắc chắn và công tâm; luôn là chỗ dựa vững chãi cho gia đình và tập thể.',
-          weak:   'Hiền lành, thật thà, hay nhẫn nhịn và ngại va chạm; dễ bị động trước biến cố lớn và đôi khi thiếu tự tin khi đứng mũi chịu sào.'
+          mid: 'Điềm đạm, đáng tin cậy, xử lý vấn đề chắc chắn và công tâm; luôn là chỗ dựa vững chãi cho gia đình và tập thể.',
+          weak: 'Hiền lành, thật thà, hay nhẫn nhịn và ngại va chạm; dễ bị động trước biến cố lớn và đôi khi thiếu tự tin khi đứng mũi chịu sào.'
         },
         { // Kỷ
           strong: 'Cẩn trọng, thực tế, tỉ mỉ và có khả năng bao quát tốt; sống trách nhiệm nhưng đôi lúc hơi cầu toàn, hay lo xa và để tâm vào chi tiết nhỏ.',
-          mid:    'Bao dung, khiêm tốn, biết đối nhân xử thế và làm việc có kế hoạch; dễ hòa nhập nhưng vẫn giữ được bản sắc riêng.',
-          weak:   'Nhẹ nhàng, tận tâm, hay hy sinh vì người khác; dễ suy nghĩ luẩn quẩn khi gặp chuyện bất như ý, cần học cách đặt ranh giới rõ ràng.'
+          mid: 'Bao dung, khiêm tốn, biết đối nhân xử thế và làm việc có kế hoạch; dễ hòa nhập nhưng vẫn giữ được bản sắc riêng.',
+          weak: 'Nhẹ nhàng, tận tâm, hay hy sinh vì người khác; dễ suy nghĩ luẩn quẩn khi gặp chuyện bất như ý, cần học cách đặt ranh giới rõ ràng.'
         },
         { // Canh
           strong: 'Quyết đoán, thẳng thắn, trọng nghĩa khí và có tư duy sắc bén; dám nghĩ dám làm nhưng đôi khi hơi cứng rắn, nóng tính, dễ làm mất lòng vì quá thẳng.',
-          mid:    'Công minh, bản lĩnh, hành động dứt khoát và có năng lực tổ chức tốt; biết dung hòa giữa kỷ luật với sự thấu hiểu.',
-          weak:   'Có nguyên tắc và lòng tự trọng cao nhưng dễ mệt mỏi trước áp lực cạnh tranh gay gắt; đôi khi bề ngoài tỏ ra cứng cỏi nhưng bên trong lại khá nhạy cảm.'
+          mid: 'Công minh, bản lĩnh, hành động dứt khoát và có năng lực tổ chức tốt; biết dung hòa giữa kỷ luật với sự thấu hiểu.',
+          weak: 'Có nguyên tắc và lòng tự trọng cao nhưng dễ mệt mỏi trước áp lực cạnh tranh gay gắt; đôi khi bề ngoài tỏ ra cứng cỏi nhưng bên trong lại khá nhạy cảm.'
         },
         { // Tân
           strong: 'Sắc sảo, cầu toàn, có gu thẩm mỹ và lòng tự tôn rất cao; trọng hình ảnh cá nhân, tư duy tinh vi nhưng dễ khắt khe với bản thân và người khác.',
-          mid:    'Thanh lịch, tinh tế, mềm mỏng bên ngoài nhưng sáng suốt bên trong; biết giữ chừng mực và xử lý tình huống rất khéo.',
-          weak:   'Nhạy cảm, tinh ý, hay để tâm đến lời nhận xét của người xung quanh; dễ tự áp lực hoặc buồn lâu khi gặp chuyện không trọn vẹn.'
+          mid: 'Thanh lịch, tinh tế, mềm mỏng bên ngoài nhưng sáng suốt bên trong; biết giữ chừng mực và xử lý tình huống rất khéo.',
+          weak: 'Nhạy cảm, tinh ý, hay để tâm đến lời nhận xét của người xung quanh; dễ tự áp lực hoặc buồn lâu khi gặp chuyện không trọn vẹn.'
         },
         { // Nhâm
           strong: 'Thông minh, phóng khoáng, tầm nhìn rộng và thích tự do; tư duy linh hoạt, dám thử cái mới nhưng dễ thiếu kiên định nếu không có mục tiêu rõ ràng.',
-          mid:    'Sáng suốt, uyển chuyển, giao tiếp rộng mở và biết nắm bắt thời cuộc; vừa có chiều sâu trí tuệ vừa có sự điềm đạm.',
-          weak:   'Nhanh nhạy, giàu ý tưởng nhưng dễ phân tâm hoặc lo lắng khi đối diện áp lực thực tế; cần kỷ luật và kế hoạch cụ thể để đi đường dài.'
+          mid: 'Sáng suốt, uyển chuyển, giao tiếp rộng mở và biết nắm bắt thời cuộc; vừa có chiều sâu trí tuệ vừa có sự điềm đạm.',
+          weak: 'Nhanh nhạy, giàu ý tưởng nhưng dễ phân tâm hoặc lo lắng khi đối diện áp lực thực tế; cần kỷ luật và kế hoạch cụ thể để đi đường dài.'
         },
         { // Quý
           strong: 'Khôn ngoan, mưu lược, giàu trực giác và khả năng quan sát tinh tường; ứng biến linh hoạt nhưng đôi khi hay giữ kín suy nghĩ, khó đoán.',
-          mid:    'Ôn hòa, sâu sắc, thấu cảm tốt và cư xử chừng mực; biết lấy nhu thắng cương để giải quyết việc khó.',
-          weak:   'Giàu cảm xúc, tinh tế, hay suy tư nhiều về những chuyện đã qua; dễ thiếu quyết đoán khi đứng trước nhiều lựa chọn.'
+          mid: 'Ôn hòa, sâu sắc, thấu cảm tốt và cư xử chừng mực; biết lấy nhu thắng cương để giải quyết việc khó.',
+          weak: 'Giàu cảm xúc, tinh tế, hay suy tư nhiều về những chuyện đã qua; dễ thiếu quyết đoán khi đứng trước nhiều lựa chọn.'
         }
       ];
 
@@ -2367,11 +2544,11 @@
       const offElem = getControllerOf(dmElem);
 
       const groupScores = [
-        { key: 'peer',   name: 'Tỷ Kiếp',     el: dmElem,  sc: analysis.extScores[dmElem] },
-        { key: 'res',    name: 'Ấn Tinh',     el: resElem, sc: analysis.extScores[resElem] },
-        { key: 'out',    name: 'Thực Thương', el: outElem, sc: analysis.extScores[outElem] },
-        { key: 'wea',    name: 'Tài Tinh',    el: weaElem, sc: analysis.extScores[weaElem] },
-        { key: 'off',    name: 'Quan Sát',    el: offElem, sc: analysis.extScores[offElem] }
+        {key: 'peer', name: 'Tỷ Kiếp', el: dmElem, sc: analysis.extScores[dmElem]},
+        {key: 'res', name: 'Ấn Tinh', el: resElem, sc: analysis.extScores[resElem]},
+        {key: 'out', name: 'Thực Thương', el: outElem, sc: analysis.extScores[outElem]},
+        {key: 'wea', name: 'Tài Tinh', el: weaElem, sc: analysis.extScores[weaElem]},
+        {key: 'off', name: 'Quan Sát', el: offElem, sc: analysis.extScores[offElem]}
       ].sort((a, b) => b.sc - a.sc);
 
       const topGroup = groupScores[0];
@@ -2381,28 +2558,28 @@
       const groupTraitMap = {
         peer: {
           good: 'Sống trọng nghĩa khí, tự lực cánh sinh, kiên cường trước khó khăn và hết lòng với bạn bè, anh em.',
-          bad:  'Cá tính độc lập mạnh, tự trọng cao, đôi khi hơi cố chấp, khó nghe lời khuyên trái chiều và dễ vì cả nể bạn bè mà chịu thiệt.',
-          mid:  'Có tinh thần tự lập, trọng sự công bằng và thích tự mình kiểm soát công việc.'
+          bad: 'Cá tính độc lập mạnh, tự trọng cao, đôi khi hơi cố chấp, khó nghe lời khuyên trái chiều và dễ vì cả nể bạn bè mà chịu thiệt.',
+          mid: 'Có tinh thần tự lập, trọng sự công bằng và thích tự mình kiểm soát công việc.'
         },
         res: {
           good: 'Điềm đạm, ham học hỏi, tư duy sâu sắc, giàu lòng nhân ái và biết suy xét thấu đáo trước khi hành động.',
-          bad:  'Hay suy nghĩ nhiều (dễ tự làm phức tạp vấn đề), thiên về an toàn, đôi khi chậm ra quyết định hoặc hơi bảo thủ với thói quen cũ.',
-          mid:  'Chín chắn, coi trọng tri thức, uy tín và sự ổn định lâu dài.'
+          bad: 'Hay suy nghĩ nhiều (dễ tự làm phức tạp vấn đề), thiên về an toàn, đôi khi chậm ra quyết định hoặc hơi bảo thủ với thói quen cũ.',
+          mid: 'Chín chắn, coi trọng tri thức, uy tín và sự ổn định lâu dài.'
         },
         out: {
           good: 'Thông minh, sáng tạo, diễn đạt có duyên, thích tự do thể hiện năng lực và luôn có nhiều ý tưởng mới mẻ.',
-          bad:  'Thẳng tính, phản ứng nhanh với điều mình thấy bất hợp lý, dễ nóng vội hoặc va chạm cấp trên vì lời nói quá trực diện.',
-          mid:  'Linh hoạt, có khiếu thẩm mỹ hoặc chuyên môn riêng, không thích sự rập khuôn máy móc.'
+          bad: 'Thẳng tính, phản ứng nhanh với điều mình thấy bất hợp lý, dễ nóng vội hoặc va chạm cấp trên vì lời nói quá trực diện.',
+          mid: 'Linh hoạt, có khiếu thẩm mỹ hoặc chuyên môn riêng, không thích sự rập khuôn máy móc.'
         },
         wea: {
           good: 'Thực tế, nhạy bén với giá trị và cơ hội, biết quản lý nguồn lực, nói đi đôi với làm và trọng kết quả cụ thể.',
-          bad:  'Dễ bị áp lực cơm áo hoặc mục tiêu vật chất làm phân tâm, đôi khi hay tính toán thiệt hơn hoặc ôm đồm quá nhiều việc.',
-          mid:  'Chủ động, rõ ràng trong lợi ích, ưa sự minh bạch và hiệu quả thực tế.'
+          bad: 'Dễ bị áp lực cơm áo hoặc mục tiêu vật chất làm phân tâm, đôi khi hay tính toán thiệt hơn hoặc ôm đồm quá nhiều việc.',
+          mid: 'Chủ động, rõ ràng trong lợi ích, ưa sự minh bạch và hiệu quả thực tế.'
         },
         off: {
           good: 'Kỷ luật, trách nhiệm, bản lĩnh, trọng danh dự và có khả năng chịu áp lực cao để đảm đương vai trò dẫn dắt.',
-          bad:  'Nội tâm dễ căng thẳng, cầu toàn, hay tự tạo áp lực cho bản thân và khá nhạy cảm với sự đánh giá từ xung quanh.',
-          mid:  'Sống có khuôn phép, nguyên tắc rõ ràng và coi trọng chữ tín trong công việc.'
+          bad: 'Nội tâm dễ căng thẳng, cầu toàn, hay tự tạo áp lực cho bản thân và khá nhạy cảm với sự đánh giá từ xung quanh.',
+          mid: 'Sống có khuôn phép, nguyên tắc rõ ràng và coi trọng chữ tín trong công việc.'
         }
       };
       const topTone = topIsGood ? 'good' : (topIsBad ? 'bad' : 'mid');
@@ -2412,16 +2589,16 @@
       const dbMainStem = BRANCHES[pillars[2].branch].hidden.find(h => h.main).s;
       const dbMainGod = getTenGod(dmIdx, dbMainStem, false);
       const innerWorldMap = {
-        'Tỷ Kiên':     'Bên trong đề cao sự bình đẳng và tự chủ, không thích dựa dẫm hay để ai kiểm soát cuộc sống của mình.',
-        'Kiếp Tài':    'Nội tâm nhiệt huyết, giàu tính cạnh tranh, hào phóng với người thân thiết nhưng cũng dễ bốc đồng khi bị chạm tự ái.',
-        'Thực Thần':   'Nội tâm ôn hòa, yêu cái đẹp, thích cuộc sống an yên, hưởng thụ tinh tế và ngại tranh đấu gay gắt.',
+        'Tỷ Kiên': 'Bên trong đề cao sự bình đẳng và tự chủ, không thích dựa dẫm hay để ai kiểm soát cuộc sống của mình.',
+        'Kiếp Tài': 'Nội tâm nhiệt huyết, giàu tính cạnh tranh, hào phóng với người thân thiết nhưng cũng dễ bốc đồng khi bị chạm tự ái.',
+        'Thực Thần': 'Nội tâm ôn hòa, yêu cái đẹp, thích cuộc sống an yên, hưởng thụ tinh tế và ngại tranh đấu gay gắt.',
         'Thương Quan': 'Bên trong sắc sảo, kiêu hãnh ngầm, hay đòi hỏi tiêu chuẩn cao và khó hài lòng với những thứ tầm thường.',
-        'Chính Tài':   'Nội tâm thực tế, cẩn trọng, coi trọng sự ổn định gia đình và luôn có ý thức tích lũy cho tương lai.',
-        'Thiên Tài':   'Bên trong phóng khoáng, ưa khám phá, thích xoay xở cơ hội mới và không muốn bị trói buộc quá chặt.',
-        'Chính Quan':  'Nội tâm quy củ, tự giác, luôn giữ chuẩn mực đạo đức và mong muốn được công nhận bằng năng lực thật.',
-        'Thất Sát':    'Bên trong có sự cảnh giác cao, quyết liệt, chịu áp lực giỏi nhưng hay tự gồng mình và ít khi bộc lộ yếu đuối.',
-        'Chính Ấn':    'Nội tâm hiền hòa, trọng tình nghĩa gia đình, cần cảm giác an toàn và thích được lắng nghe, thấu hiểu.',
-        'Thiên Ấn':    'Nội tâm kín đáo, trực giác nhạy, có góc nhìn rất riêng; thích sự tĩnh lặng và không dễ mở lòng với người lạ.'
+        'Chính Tài': 'Nội tâm thực tế, cẩn trọng, coi trọng sự ổn định gia đình và luôn có ý thức tích lũy cho tương lai.',
+        'Thiên Tài': 'Bên trong phóng khoáng, ưa khám phá, thích xoay xở cơ hội mới và không muốn bị trói buộc quá chặt.',
+        'Chính Quan': 'Nội tâm quy củ, tự giác, luôn giữ chuẩn mực đạo đức và mong muốn được công nhận bằng năng lực thật.',
+        'Thất Sát': 'Bên trong có sự cảnh giác cao, quyết liệt, chịu áp lực giỏi nhưng hay tự gồng mình và ít khi bộc lộ yếu đuối.',
+        'Chính Ấn': 'Nội tâm hiền hòa, trọng tình nghĩa gia đình, cần cảm giác an toàn và thích được lắng nghe, thấu hiểu.',
+        'Thiên Ấn': 'Nội tâm kín đáo, trực giác nhạy, có góc nhìn rất riêng; thích sự tĩnh lặng và không dễ mở lòng với người lạ.'
       };
 
       // 4. Thần Sát tính cách nổi bật
@@ -2499,7 +2676,7 @@
     }
 
     function renderAllTabs(data) {
-      const { pillars, interactions, analysis, input, shenSha } = data;
+      const {pillars, interactions, analysis, input, shenSha} = data;
       const dmIdx = pillars[2].stem;
       const mbMainHidden = BRANCHES[pillars[1].branch].hidden.find(h => h.main).s;
       const cachCuc = getTenGod(dmIdx, mbMainHidden, false);
@@ -2535,9 +2712,9 @@
           <h3 class="font-bold text-stone-900">4. Tương Tác Hợp · Xung · Hình · Phá · Hại Trong Nguyên Cục</h3>
           <div class="flex flex-wrap gap-2">
             ${interactions.length ? interactions.map(it => {
-              const cls = it.type === 'good' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : (it.type === 'bad' ? 'bg-rose-50 text-rose-800 border-rose-200' : 'bg-amber-50 text-amber-800 border-amber-200');
-              return `<span class="px-3 py-1.5 rounded-xl border text-xs font-semibold ${cls}">${it.text}</span>`;
-            }).join('') : '<span class="text-xs text-stone-500 italic">Nguyên cục bình hòa, không có tổ hợp xung khắc gay gắt.</span>'}
+        const cls = it.type === 'good' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : (it.type === 'bad' ? 'bg-rose-50 text-rose-800 border-rose-200' : 'bg-amber-50 text-amber-800 border-amber-200');
+        return `<span class="px-3 py-1.5 rounded-xl border text-xs font-semibold ${cls}">${it.text}</span>`;
+      }).join('') : '<span class="text-xs text-stone-500 italic">Nguyên cục bình hòa, không có tổ hợp xung khắc gay gắt.</span>'}
           </div>
           <p class="text-xs text-stone-500">Ý nghĩa cung vị: Trụ Năm (Tổ tiên, tuổi trẻ 1–16t) · Trụ Tháng (Cha mẹ, sự nghiệp 17–32t) · Trụ Ngày (Bản thân, hôn nhân 33–48t) · Trụ Giờ (Con cái, hậu vận 49t+).</p>
         </div>
@@ -2580,8 +2757,8 @@
         <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-stone-200 space-y-2">
           <h3 class="font-bold text-stone-900">1. Cung Phu Thê (Nhật Chi ${BRANCHES[pillars[2].branch].name} — Hành ${dbElem})</h3>
           <p>${goodSpouse
-            ? `Cung Phu Thê mang hành <strong>${dbElem}</strong> trùng Dụng/Hỷ Thần: Người bạn đời thường là điểm tựa tinh thần vững chắc, hỗ trợ đắc lực cho gia đạo và sự nghiệp.`
-            : `Cung Phu Thê mang hành <strong>${dbElem}</strong>: Hai người có thể có cá tính hoặc quan điểm sống khác biệt, cần tăng cường lắng nghe, tôn trọng không gian riêng để giữ hòa khí bền lâu.`}</p>
+          ? `Cung Phu Thê mang hành <strong>${dbElem}</strong> trùng Dụng/Hỷ Thần: Người bạn đời thường là điểm tựa tinh thần vững chắc, hỗ trợ đắc lực cho gia đạo và sự nghiệp.`
+          : `Cung Phu Thê mang hành <strong>${dbElem}</strong>: Hai người có thể có cá tính hoặc quan điểm sống khác biệt, cần tăng cường lắng nghe, tôn trọng không gian riêng để giữ hòa khí bền lâu.`}</p>
         </div>
         <div class="p-4 rounded-2xl bg-white border border-stone-200 space-y-2">
           <h3 class="font-bold text-stone-900">2. ${spouseStarName} (Hành ${spouseStarElem}) &amp; Thần Sát Tình Duyên</h3>
@@ -2657,7 +2834,7 @@
       }
       showToast('Đang tạo ảnh Tứ Trụ Mệnh Bàn PNG HD...');
       try {
-        const canvas = await html2canvas(target, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+        const canvas = await html2canvas(target, {scale: 2, backgroundColor: '#ffffff', useCORS: true});
         const link = document.createElement('a');
         const safeName = (currentData?.input?.name || 'LaSo').replace(/\s+/g, '_');
         link.download = `TuTruMenhBan_${safeName}.png`;
@@ -2743,11 +2920,12 @@
         return;
       }
 
-      const data = calculateBazi({ name, y, m, d, hour, minute, gender, tz, lateZiNextDay });
+      const data = calculateBazi({name, y, m, d, hour, minute, gender, tz, lateZiNextDay});
       renderAll(data);
     });
 
     window.addEventListener('DOMContentLoaded', initForm);
   </script>
 </body>
+
 </html>
